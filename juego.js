@@ -1706,16 +1706,26 @@ const mensajeModo = document.getElementById("mensaje-modo");
 // TODAVÍA NO PERMITIR INICIAR SIN ELEGIR MODO
 botonIniciarPartida.disabled = true;
 
+
 // SELECCIONAR UN JUGADOR
 botonModoUno.addEventListener("click", () => {
+
     modoJuego = 1;
 
     botonModoUno.classList.add("modo-seleccionado");
     botonModoDos.classList.remove("modo-seleccionado");
 
+    // OCULTAR TODOS LOS ELEMENTOS DEL JUGADOR 2
+    document.querySelectorAll(
+        ".arcade-j2, .personaje-derecho, .vidas-derecho"
+    ).forEach(elemento => {
+        elemento.style.display = "none";
+    });
+
     mensajeModo.textContent = "🐼 MODO INDIVIDUAL SELECCIONADO";
     botonIniciarPartida.disabled = false;
 });
+
 
 // SELECCIONAR DOS JUGADORES
 botonModoDos.addEventListener("click", () => {
