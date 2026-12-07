@@ -43,13 +43,6 @@ formulario.addEventListener("submit", async (e) => {
         return;
     }
 
-    // COMPROBAR SÍMBOLO
-    if (!/[^A-Za-z0-9]/.test(nueva)) {
-        mensaje.textContent =
-            "Incluye al menos un símbolo, por ejemplo: ! o @.";
-        return;
-    }
-
     // COMPROBAR QUE COINCIDAN
     if (nueva !== confirmar) {
         mensaje.textContent =
