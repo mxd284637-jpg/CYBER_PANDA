@@ -1727,16 +1727,26 @@ botonModoUno.addEventListener("click", () => {
 });
 
 
+
 // SELECCIONAR DOS JUGADORES
 botonModoDos.addEventListener("click", () => {
+
     modoJuego = 2;
 
     botonModoDos.classList.add("modo-seleccionado");
     botonModoUno.classList.remove("modo-seleccionado");
 
+    // MOSTRAR NUEVAMENTE AL JUGADOR 2
+    document.querySelectorAll(
+        ".arcade-j2, .personaje-derecho, .vidas-derecho"
+    ).forEach(elemento => {
+        elemento.style.display = "";
+    });
+
     mensajeModo.textContent = "🐼🦊 MODO DE DOS JUGADORES SELECCIONADO";
     botonIniciarPartida.disabled = false;
 });
+
 
 
 // El juego comienza detenido
