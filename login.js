@@ -115,12 +115,12 @@ if (!captchaToken) {
             "Enviando correo de recuperación...";
 
         const { error } = await supabase.auth.resetPasswordForEmail(
-            correo,
-            {
-    redirectTo: window.location.origin + "/restablecer.html",
-    captchaToken: captchaToken
-}
-        );
+    correo,
+    {
+        redirectTo: "https://mxd284637-jpg.github.io/CYBER_PANDA/restablecer.html",
+        captchaToken: captchaToken
+    }
+);
 
         if (error) {
             mensajeRecuperacion.textContent =
