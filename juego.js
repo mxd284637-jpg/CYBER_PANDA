@@ -1777,3 +1777,11 @@ if (botonCerrarSesion) {
         window.location.href = "./bienvenida.html";
     });
 }
+// BOTÓN VOLVER A CYBER PANDA
+const botonVolverCyber = document.getElementById("volver-cyber");
+
+if (botonVolverCyber) {
+    botonVolverCyber.addEventListener("click", () => {
+        window.location.href = "./cyber-panda.html";
+    });
+}
