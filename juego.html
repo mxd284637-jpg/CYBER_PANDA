@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Panda | Brick Breaker</title>
+    <link rel="stylesheet" href="juego.css">
+    <script src="juego.js" defer></script>
+</head>
+<body>
+
+    <main class="contenedor-juego">
+
+
+<section class="marcador-celular marcador-arcade">
+
+    <div class="arcade-jugador arcade-j1">
+        <div class="arcade-cabecera">
+            <strong>🐼 JUGADOR 1</strong>
+            <span class="estado-online">
+                <i></i> EN LÍNEA
+            </span>
+        </div>
+
+        <div class="arcade-datos">
+            <div>
+                <small>⭐ PUNTOS</small>
+                <strong id="puntos1">0</strong>
+            </div>
+            <div>
+                <small>❤️ VIDAS</small>
+                <strong id="vidas1">3</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="arcade-jugador arcade-j2">
+        <div class="arcade-cabecera">
+            <strong>🦊 JUGADOR 2</strong>
+            <span class="estado-online">
+                <i></i> EN LÍNEA
+            </span>
+        </div>
+
+        <div class="arcade-datos">
+            <div>
+                <small>⭐ PUNTOS</small>
+                <strong id="puntos2">0</strong>
+            </div>
+            <div>
+                <small>❤️ VIDAS</small>
+                <strong id="vidas2">3</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="arcade-nivel">
+        🏆 NIVEL
+        <strong>J1: <span id="nivel">1</span> | J2: <span id="nivel-j2">1</span></strong>
+    </div>
+
+</section>
+
+
+
+<div class="escenario-juego">
+
+    <!-- PERSONAJE IZQUIERDO -->
+    <div class="personaje-lateral personaje-izquierdo">
+        <span>🐼</span>
+        <p>¡Tú puedes!</p>
+    </div>
+
+    <div class="vidas-lateral vidas-izquierdo">
+    🐼 <span id="vidas-lateral-1">❤️❤️❤️</span>
+</div>
+
+<!-- PANTALLA DE INTRODUCCIÓN -->
+<div id="pantalla-intro" class="pantalla-intro">
+
+    <div class="intro-panel">
+
+        <!-- SELECCIÓN DEL MODO DE JUEGO -->
+<div id="seleccion-modo" class="seleccion-modo">
+
+    <h2>🎮 ELIGE TU MODO DE JUEGO</h2>
+    <p>¿Cómo deseas jugar esta aventura?</p>
+
+    <div class="opciones-modo">
+
+        <button id="modo-un-jugador" class="opcion-modo modo-individual">
+            <span>👤</span>
+            <strong>1 JUGADOR</strong>
+            <small>Juega en solitario</small>
+        </button>
+
+        <button id="modo-dos-jugadores" class="opcion-modo modo-duelo">
+            <span>👥</span>
+            <strong>2 JUGADORES</strong>
+            <small>Juega con un compañero</small>
+        </button>
+
+    </div>
+
+    <p id="mensaje-modo">Selecciona una opción para continuar.</p>
+
+</div>
+
+
+        <h1>🐼 CYBER PANDA</h1>
+
+        <h2>BRICK BREAKER ARCADE</h2>
+
+        <div class="panda-gamer">
+    <div class="panda-marco">
+        <span class="panda-icono">🐼</span>
+        <span class="panda-etiqueta">PLAYER READY</span>
+    </div>
+</div>
+
+        <p class="intro-descripcion">
+            ¡Prepárate para el desafío! Destruye los bloques,
+            controla la pelota y consigue la mayor cantidad de puntos.
+        </p>
+
+        <div class="intro-jugadores">
+
+            <!-- JUGADOR 1 -->
+            <div class="intro-control jugador-1">
+                <h3>JUGADOR 1</h3>
+
+                <div class="teclas">
+                    <span>A</span>
+                    <span>D</span>
+                    <span>W</span>
+                </div>
+
+                <p>A · D · W</p>
+            </div>
+
+            <!-- JUGADOR 2 -->
+            <div class="intro-control jugador-2">
+                <h3>JUGADOR 2</h3>
+
+                <div class="teclas">
+                    <span>←</span>
+                    <span>→</span>
+                    <span>↑</span>
+                </div>
+
+                <p>← · → · ↑</p>
+            </div>
+
+        </div>
+
+        <div class="intro-objetivo">
+            <p>🎯 OBJETIVO</p>
+            <span>Rompe los bloques, evita perder las pelotas y supera los niveles.</span>
+        </div>
+
+        <button id="btn-iniciar-partida" class="btn-iniciar-partida">
+            ▶ INICIAR PARTIDA
+        </button>
+
+        <p class="intro-footer">
+            SISTEMA ARCADE · CYBER PANDA 2026
+        </p>
+
+    </div>
+
+</div>
+
+    <!-- JUEGO ORIGINAL -->
+    <div class="zona-juego">
+        <canvas id="juego" width="1000" height="500"></canvas>
+
+        <!-- MENSAJE DEL JUGADOR 1 -->
+<div id="mensaje-jugador-1" class="mensaje-jugador mensaje-jugador-1 oculto">
+    <h2 id="titulo-jugador-1">🐼 JUGADOR 1</h2>
+    <p id="texto-jugador-1"></p>
+    <button id="boton-jugador-1">▶ JUGAR DE NUEVO</button>
+</div>
+
+<!-- MENSAJE DEL JUGADOR 2 -->
+<div id="mensaje-jugador-2" class="mensaje-jugador mensaje-jugador-2 oculto">
+    <h2 id="titulo-jugador-2">🦊 JUGADOR 2</h2>
+    <p id="texto-jugador-2"></p>
+    <button id="boton-jugador-2">▶ JUGAR DE NUEVO</button>
+</div>
+
+        <div id="mensaje" class="mensaje">
+            <h2 id="titulo-mensaje">🐼 CYBER PANDA</h2>
+            <p id="texto-mensaje">¡Prepárate para jugar!</p>
+            <button id="boton-mensaje">▶ INICIAR JUEGO</button>
+        </div>
+
+        <!-- ANUNCIO DEL GANADOR -->
+<div id="anuncio-ganador" class="pantalla-resultados oculto">
+
+    <div class="panel-resultados">
+
+        <h1>🏆 ¡VICTORIA!</h1>
+
+        <h2 id="ganador-final"></h2>
+
+        <p>¡HAS CONQUISTADO LOS 3 NIVELES!</p>
+
+        <button id="btn-ver-historial">
+            📜 VER RANKING E HISTORIAL
+        </button>
+
+        <button id="btn-cyber-panda">
+            🐼 IR A CYBER PANDA
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HISTORIAL Y RANKING -->
+<div id="pantalla-resultados" class="pantalla-resultados oculto">
+
+    <div class="panel-resultados">
+
+        <h1>🏆 RESULTADOS DE LA PARTIDA</h1>
+
+        <h3>📜 HISTORIAL</h3>
+        <div id="historial-partida"></div>
+
+        <h3>🥇 RANKING DE JUGADORES</h3>
+        <div id="ranking-jugadores"></div>
+
+        <button id="btn-cyber-panda-historial">
+            🐼 IR A CYBER PANDA
+        </button>
+
+    </div>
+
+</div>
+    </div>
+
+    <!-- PERSONAJE DERECHO -->
+    <div class="personaje-lateral personaje-derecho">
+        <span>🦊</span>
+        <p>¡A jugar!</p>
+    </div>
+
+    <div class="vidas-lateral vidas-derecho">
+    <span id="vidas-lateral-2">❤️❤️❤️</span> 🦊
+
+</div>
+
+</div>
+
+
+        <div class="controles">
+            <button id="pausar">⏸ PAUSAR</button>
+            <button id="reiniciar">↻ REINICIAR</button>
+        </div>
+
+        <a class="volver" href="bienvenida.html">← VOLVER AL INICIO</a>
+
+    </main>
+    <script type="module" src="./auth-guard.js"></script>
+
+</body>
+</html>

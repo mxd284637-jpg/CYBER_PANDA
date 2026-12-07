@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña | CYBER PANDA</title>
+    <link rel="stylesheet" href="./bienvenida.css">
+</head>
+<body>
+
+    <main class="pantalla-bienvenida">
+
+        <h1>RECUPERAR CONTRASEÑA</h1>
+        <p>Ingresa tu nueva contraseña para recuperar tu cuenta.</p>
+
+        <form id="form-restablecer">
+
+            <input
+                type="password"
+                id="nueva-contrasena"
+                placeholder="Nueva contraseña"
+                minlength="6"
+                required
+            >
+
+            <input
+                type="password"
+                id="confirmar-contrasena"
+                placeholder="Confirmar nueva contraseña"
+                minlength="8"
+autocomplete="new-password"
+                required
+            >
+
+            <button type="submit">GUARDAR CONTRASEÑA</button>
+
+        </form>
+
+        <p id="mensaje-restablecer"></p>
+
+    </main>
+
+    <script type="module" src="./restablecer.js"></script>
+
+</body>
+</html>

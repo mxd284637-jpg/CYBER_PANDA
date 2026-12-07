@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Panda | Aprende Ciberseguridad</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+#music-player {
+    position: fixed;
+    top: 12px;
+    right: 18px;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #10182b;
+    color: white;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+
+#music-player button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 16px;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.music-info small {
+    font-size: 11px;
+}
+
+body {
+    padding-top: 65px;
+}
+</style>
+
+<link rel="preload" href="modelos/panda.glb" as="fetch" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <!-- MENÚ DE NAVEGACIÓN CYBER PANDA -->
+<nav class="menu-cyber" aria-label="Menú principal">
+
+    <a href="#inicio" class="logo-cyber">
+        🐼 CYBER PANDA
+    </a>
+
+    <button
+        id="boton-menu"
+        class="boton-menu"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="enlaces-menu">
+        ☰
+    </button>
+
+    <div id="enlaces-menu" class="enlaces-menu">
+
+        <a href="#inicio">🏠 Inicio</a>
+
+        <a href="#zona-juego">🎮 Jugar</a>
+
+        <a href="#videos-educativos">🎓 Videos</a>
+
+        <a href="#consejos">🔐 Consejos</a>
+
+        <a href="#acerca-cyber">🐼 Acerca de</a>
+
+        <a href="./admin.html" id="acceso-admin" hidden>
+    ⚙️ ADMINISTRACIÓN</a>
+     
+        <a href="#" id="cerrar-sesion">
+    🚪 CERRAR SESIÓN
+</a>
+
+    </div>
+
+
+</nav>
+
+    <div class="fondo-estrellas" aria-hidden="true"></div>
+
+    <main class="portada" id="inicio">
+
+        <p class="etiqueta">🛡️ AVENTURA DE CIBERSEGURIDAD</p>
+
+        <h1>CYBER <span>PANDA</span></h1>
+
+        <!-- CYBER PANDA 3D -->
+<div id="panda-3d">
+    <canvas id="canvas-panda-3d"></canvas>
+</div>
+
+<div class="alimentar-panda">
+    <button id="boton-bambu">
+        🎋 DARLE BAMBÚ
+    </button>
+</div>
+
+        <p id="mensaje-panda" class="mensaje-panda" aria-live="polite">
+                !Hola!soy Ciber Panda.
+            </p>
+
+        <h2>¡Hola, explorador digital!</h2>
+
+        <p class="descripcion">
+            Aprende a detectar estafas, protege tus datos
+            y conviértete en un experto en ciberseguridad.
+        </p>
+
+        <button id="boton-empezar">
+            🎮 EMPEZAR LA AVENTURA
+        </button>
+
+        <p class="pie">Tu aventura digital comienza aquí 🔐</p>
+
+    </main>
+
+    <!-- AVENTURA CYBER PANDA -->
+<section id="aventura-panda" class="oculto">
+
+    <div class="aventura-encabezado">
+        <p class="etiqueta">🐼 MISIÓN CYBER PANDA</p>
+        <h2>CYBER PANDA ARCADE</h2>
+
+        <div class="datos-aventura">
+            <span>⭐ Puntos: <b id="puntos-aventura">0</b></span>
+            <span>❤️ Vidas: <b id="vidas-aventura">3</b></span>
+            <span>🌎 Nivel: <b id="nivel-aventura">1</b></span>
+        </div>
+    </div>
+
+    
+
+<div id="intro-cyber-arcade">
+
+    <div class="intro-insignia">🐼 CYBER PANDA PRESENTA</div>
+
+    <div class="intro-logo">BALL SORT</div>
+
+    <h2>DESAFÍO DE COLORES</h2>
+
+    <p class="intro-descripcion">
+        ¡Bienvenido a una nueva misión!
+        Demuestra tu habilidad organizando las bolas de colores.
+    </p>
+
+    <div class="intro-reglas">
+
+        <div class="regla-arcade">
+            <span>01</span>
+            <p>Selecciona el tubo que contiene la bola que quieres mover.</p>
+        </div>
+
+        <div class="regla-arcade">
+            <span>02</span>
+            <p>Elige otro tubo para colocar la bola.</p>
+        </div>
+
+        <div class="regla-arcade">
+            <span>03</span>
+            <p>Solo puedes colocar una bola sobre otra del mismo color.</p>
+        </div>
+
+        <div class="regla-arcade">
+            <span>04</span>
+            <p>Completa cada tubo con cuatro bolas del mismo color.</p>
+        </div>
+
+    </div>
+
+    <div class="intro-niveles">
+        <div>🟢 FÁCIL</div>
+        <div>🟡 INTERMEDIO</div>
+        <div>🔴 EXPERTO</div>
+    </div>
+
+    <button id="btn-entrar-juego">
+        ▶ JUGAR AHORA
+    </button>
+
+    <p class="intro-pie">
+        PREPARA TU ESTRATEGIA · ¡QUE COMIENCE EL DESAFÍO!
+    </p>
+
+</div>
+
+
+
+    <!-- JUEGO DE ORDENAR BOLAS -->
+<div id="zona-juego-colores">
+
+    <div class="panel-niveles">
+        <button class="nivel-color activo" data-nivel="1">
+            🟢 NIVEL 1 - FÁCIL
+        </button>
+
+        <button class="nivel-color" data-nivel="2">
+            🟡 NIVEL 2 - INTERMEDIO
+        </button>
+
+        <button class="nivel-color" data-nivel="3">
+            🔴 NIVEL 3 - EXPERTO
+        </button>
+    </div>
+
+    <div class="panel-estadisticas-colores">
+        <div>🎯 Movimientos: <b id="movimientos-aventura">0</b></div>
+        <div>⭐ Puntos: <b id="puntos-aventura">0</b></div>
+    </div>
+
+    <div id="contenedor-tubos">
+        <!-- Los tubos y las bolas se crearán con JavaScript -->
+    </div>
+
+    <div class="botones-juego-colores">
+        <button id="boton-reiniciar-colores">🔄 REINICIAR</button>
+    </div>
+
+</div>
+<!-- BOTÓN DE PAUSA -->
+<div class="pausa-contenedor">
+    <button id="boton-pausa">⏸ PAUSAR</button>
+</div>
+
+<!-- BOTÓN PARA VOLVER AL INICIO -->
+<div class="inicio-juego">
+    <button id="boton-inicio-juego">
+        🏠 INICIO
+    </button>
+</div>
+
+<!-- ANUNCIO DE NIVEL COMPLETADO -->
+<div id="anuncio-nivel" class="oculto">
+    <div class="anuncio-contenido">
+        <div class="anuncio-trofeo">🏆</div>
+        <h2 id="anuncio-titulo">¡NIVEL COMPLETADO!</h2>
+        <p id="anuncio-descripcion">
+            ¡Excelente trabajo! Has superado este desafío.
+        </p>
+        <div class="anuncio-estrellas">⭐⭐⭐</div>
+        <button id="btn-continuar-nivel">
+            🚀 CONTINUAR
+        </button>
+    </div>
+</div>
+
+    <p id="mensaje-aventura">
+        🐼 ¡Ayuda a Cyber Panda a completar su misión!
+    </p>
+
+    <button id="iniciar-aventura">
+    🚀 COMENZAR AVENTURA
+</button>
+
+<button id="boton-regresar-panda" class="boton-secundario">
+    🏠 REGRESAR AL PANDA VIRTUAL
+</button>
+
+<button id="continuar-cuestionario" class="oculto">
+    🏆 CONTINUAR AL CUESTIONARIO
+</button>
+
+</section>
+
+     <!-- ===================================
+     APRENDE CIBERSEGURIDAD
+=================================== -->
+
+<section id="aprende-ciber" class="oculto">
+
+    <div class="aprende-portada">
+        <span>🐼 ACADEMIA CYBER PANDA</span>
+        <h2>¡Aprende a protegerte en Internet!</h2>
+        <p>
+            Descubre los peligros digitales y aprende a cuidar
+            tu información personal con Cyber Panda.
+        </p>
+    </div>
+
+    <div class="lecciones-cyber">
+
+        <article class="tarjeta-leccion">
+            <div class="icono-leccion">🔐</div>
+            <h3>1. ¿Qué es la ciberseguridad?</h3>
+            <p>
+                Es el conjunto de medidas que utilizamos para proteger
+                nuestros dispositivos, cuentas e información frente
+                a los peligros digitales.
+            </p>
+            <div class="ejemplo-leccion">
+                <strong>Ejemplo:</strong>
+                Proteger tu celular con un código y mantener tus
+                aplicaciones actualizadas.
+            </div>
+            <p class="consejo-leccion">
+                🐼 Consejo: protege tus dispositivos y no compartas
+                información personal con desconocidos.
+            </p>
+        </article>
+
+        <article class="tarjeta-leccion">
+            <div class="icono-leccion">🎣</div>
+            <h3>2. ¿Qué es el phishing?</h3>
+            <p>
+                Es un engaño digital en el que alguien se hace pasar
+                por una empresa o persona confiable para robar datos,
+                contraseñas o información bancaria.
+            </p>
+            <div class="ejemplo-leccion">
+                <strong>Ejemplo:</strong>
+                Recibes un mensaje falso que dice:
+                "Tu cuenta será bloqueada. Ingresa aquí para recuperarla".
+            </div>
+            <p class="consejo-leccion">
+                🐼 Consejo: no abras enlaces sospechosos y verifica
+                los mensajes por canales oficiales.
+            </p>
+        </article>
+
+        <article class="tarjeta-leccion">
+            <div class="icono-leccion">🔑</div>
+            <h3>3. Contraseñas seguras</h3>
+            <p>
+                Una contraseña segura debe ser larga, difícil de
+                adivinar y diferente para cada cuenta importante.
+            </p>
+            <div class="ejemplo-leccion">
+                <strong>Ejemplo:</strong>
+                Evita contraseñas como 123456 o tu fecha de nacimiento.
+                Utiliza frases largas y únicas.
+            </div>
+            <p class="consejo-leccion">
+                🐼 Consejo: activa la verificación en dos pasos
+                cuando esté disponible.
+            </p>
+        </article>
+
+        <article class="tarjeta-leccion">
+            <div class="icono-leccion">📱</div>
+            <h3>4. Protección de datos personales</h3>
+            <p>
+                Tus datos personales incluyen tu nombre, dirección,
+                teléfono, fotografías, documentos y datos bancarios.
+            </p>
+            <div class="ejemplo-leccion">
+                <strong>Ejemplo:</strong>
+                Una persona desconocida te pide una fotografía de tu DNI
+                por un mensaje.
+            </div>
+            <p class="consejo-leccion">
+                🐼 Consejo: comparte tus datos solamente cuando sea
+                necesario y con entidades verificadas.
+            </p>
+        </article>
+
+        <article class="tarjeta-leccion">
+            <div class="icono-leccion">⚠️</div>
+            <h3>5. Peligros de Internet</h3>
+            <p>
+                En Internet podemos encontrar páginas falsas,
+                archivos maliciosos, estafas y personas que intentan
+                engañarnos.
+            </p>
+            <div class="ejemplo-leccion">
+                <strong>Ejemplo:</strong>
+                Descargas un archivo de una página desconocida
+                que puede contener un programa malicioso.
+            </div>
+            <p class="consejo-leccion">
+                🐼 Consejo: descarga aplicaciones desde tiendas
+                y páginas oficiales.
+            </p>
+        </article>
+
+        <article class="tarjeta-leccion">
+            <div class="icono-leccion">🛡️</div>
+            <h3>6. Navegación segura</h3>
+            <p>
+                Consiste en utilizar Internet con precaución,
+                visitar sitios confiables y revisar antes de
+                compartir información.
+            </p>
+            <div class="ejemplo-leccion">
+                <strong>Ejemplo:</strong>
+                Antes de realizar una compra, comprueba que estás
+                en la página oficial de la tienda.
+            </div>
+            <p class="consejo-leccion">
+                🐼 Consejo: desconfía de ofertas demasiado buenas
+                y verifica siempre la dirección del sitio web.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="final-aprendizaje">
+        <h3>🎓 ¡Muy bien! Ya conoces los conceptos básicos.</h3>
+        <p>Ahora demuestra lo aprendido en nuestro laboratorio.</p>
+        <button id="ir-laboratorio">
+            🔬 ENTRAR AL LABORATORIO
+        </button>
+    </div>
+
+</section>
+<!-- ===================================
+     LABORATORIO DE PHISHING
+=================================== -->
+
+<section id="laboratorio" class="oculto">
+
+    <div class="laboratorio-encabezado">
+        <span>🔬 CENTRO DE ENTRENAMIENTO CYBER PANDA</span>
+        <h2>Laboratorio de phishing</h2>
+        <p>
+            Analiza los mensajes simulados y descubre cuáles
+            son confiables y cuáles pueden ser engañosos.
+        </p>
+    </div>
+
+    <div class="progreso-laboratorio">
+        <span id="contador-laboratorio">Caso 1 de 5</span>
+        <span id="puntos-laboratorio">Puntos: 0</span>
+    </div>
+
+    <div class="caso-laboratorio">
+
+        <div class="caso-icono">📩</div>
+
+        <h3 id="titulo-caso">Mensaje recibido</h3>
+
+        <div class="mensaje-simulado">
+            <p id="remitente-caso"></p>
+            <p id="contenido-caso"></p>
+            <p id="enlace-caso"></p>
+        </div>
+
+        <h3>¿Qué harías con este mensaje?</h3>
+
+        <div class="opciones-laboratorio">
+            <button class="respuesta-lab" data-respuesta="sospechoso">
+                🚨 Es sospechoso
+            </button>
+
+            <button class="respuesta-lab" data-respuesta="seguro">
+                ✅ Parece confiable
+            </button>
+        </div>
+
+        <div id="explicacion-laboratorio" aria-live="polite"></div>
+
+        <button id="siguiente-caso" class="oculto">
+            SIGUIENTE CASO ➜
+        </button>
+
+    </div>
+
+    <div class="final-laboratorio oculto" id="resultado-laboratorio">
+        <h2>🏆 ¡Entrenamiento completado!</h2>
+        <p id="resumen-laboratorio"></p>
+        <p>Ahora estás preparado para responder el cuestionario.</p>
+
+        <button id="ir-cuestionario">
+            📝 COMENZAR CUESTIONARIO
+        </button>
+    </div>
+
+</section>
+
+    <section id="zona-juego" class="oculto">
+
+    <p class="etiqueta" id="numero-mision">MISIÓN 1 DE 5</p>
+
+    <h2 id="titulo-pregunta">¡Detecta el peligro!</h2>
+
+    <div class="barra-progreso">
+        <div id="progreso"></div>
+    </div>
+
+    <p id="contador-preguntas">Pregunta 1 de 5</p>
+
+    <div class="mensaje" id="caso-pregunta">
+        Recibes un mensaje sospechoso.
+    </div>
+
+    <h3 id="texto-pregunta">¿Qué deberías hacer?</h3>
+
+    <div class="opciones" id="contenedor-opciones"></div>
+
+    <div id="retroalimentacion" aria-live="polite"></div>
+
+    <button id="siguiente-pregunta" class="oculto">
+        SIGUIENTE PREGUNTA ➜
+    </button>
+
+    <div id="pantalla-final" class="oculto">
+
+        <h2>🏆 ¡Misión completada!</h2>
+
+        <p id="puntuacion-final"></p>
+
+        <p id="mensaje-final"></p>
+
+        <button id="reintentar">
+            🔄 VOLVER A JUGAR
+        </button>
+
+    </div>
+
+    <button id="volver" class="boton-secundario">
+        Volver al inicio
+    </button>
+
+</section>
+<!-- SECCIÓN DE VIDEOS EDUCATIVOS -->
+
+<section id="videos-educativos" class="seccion-videos">
+
+    <div class="encabezado-videos">
+        <p class="etiqueta">🎓 AULA CYBER PANDA</p>
+
+        <h2>Aprende a protegerte en internet</h2>
+
+        <p>
+            Descubre cómo reconocer las estafas digitales
+            mediante estos videos educativos.
+        </p>
+    </div>
+
+    <div class="contenedor-videos">
+
+        <!-- VIDEO 1 -->
+
+        <article class="tarjeta-video">
+
+            <div class="video">
+    <a
+    href="video.html?video=1&titulo=¿Qué%20es%20el%20phishing?"
+    class="enlace-video"
+    aria-label="Ver video sobre phishing"
+>
+    <span class="icono-play">▶</span>
+    <span>VER VIDEO</span>
+</a>
+</div>
+
+            <div class="contenido-video">
+
+                <span class="categoria-video">NIVEL BÁSICO</span>
+
+                <h3>¿Qué es el phishing?</h3>
+
+                <p>
+                    Aprende qué es el phishing y cómo los
+                    delincuentes intentan engañar a las personas.
+                </p>
+
+                <div class="consejo-video">
+                    🛡️ Consejo: desconfía de mensajes que
+                    soliciten tus datos personales.
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- VIDEO 2 -->
+
+        <article class="tarjeta-video">
+
+            <div class="video">
+    <a
+    href="video.html?video=2&titulo=Detecta%20los%20mensajes%20falsos"
+    class="enlace-video"
+    aria-label="Ver video sobre mensajes falsos"
+>
+    <span class="icono-play">▶</span>
+    <span>VER VIDEO</span>
+</a>
+</div>
+
+            <div class="contenido-video">
+
+                <span class="categoria-video">MENSAJES SOSPECHOSOS</span>
+
+                <h3>Detecta los mensajes falsos</h3>
+
+                <p>
+                    Aprende a reconocer mensajes que utilizan
+                    amenazas, premios falsos o urgencia.
+                </p>
+
+                <div class="consejo-video">
+                    🔎 Consejo: verifica la información
+                    mediante canales oficiales.
+                </div>
+
+            </div>
+
+        </article>
+
+        <!-- VIDEO 3 -->
+
+        <article class="tarjeta-video">
+
+            <div class="video">
+    <a
+    href="video.html?video=3&titulo=Protege%20tus%20cuentas"
+    class="enlace-video"
+    aria-label="Ver video sobre protección de cuentas"
+>
+    <span class="icono-play">▶</span>
+    <span>VER VIDEO</span>
+</a>
+</div>
+
+            <div class="contenido-video">
+
+                <span class="categoria-video">PROTECCIÓN</span>
+
+                <h3>Protege tus cuentas</h3>
+
+                <p>
+                    Conoce las medidas básicas para mantener
+                    seguras tus cuentas y contraseñas.
+                </p>
+
+                <div class="consejo-video">
+                    🔐 Consejo: utiliza contraseñas únicas
+                    y activa la verificación en dos pasos.
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <div class="mensaje-final-videos">
+
+        <div class="mini-panda">🐼</div>
+
+        <h3>¡Aprender también es protegerte!</h3>
+
+        <p>
+            Después de ver los videos, pon a prueba tus
+            conocimientos en una experiencia.
+        </p>
+
+        <button id="volver-al-juego"
+    onclick="window.location.href='cave-panda.html'">
+    🐼 INICIAR TU DESAFÍO
+</button>
+
+    </div>
+
+
+<!-- VIDEOJUEGO ICE PANDA -->
+<div id="ice-panda-juego" class="oculto">
+
+    <div class="ice-encabezado">
+        <h2>🍦 ICE PANDA</h2>
+        <p>¡Una aventura helada llena de desafíos!</p>
+    </div>
+
+    <div id="seleccion-jugadores">
+        <h3>¿Cuántos jugadores participarán?</h3>
+
+        <button id="un-jugador">
+            🍦 1 JUGADOR
+        </button>
+
+        <button id="dos-jugadores">
+            🍨 2 JUGADORES
+        </button>
+    </div>
+
+    <div id="zona-ice-panda" class="oculto">
+        <!-- AQUÍ CONSTRUIREMOS EL LABERINTO -->
+    </div>
+
+    <button id="salir-ice-panda">
+        ↩ VOLVER A LOS VIDEOS
+    </button>
+
+</div>
+
+
+</section>
+<!-- BIBLIOTECA DE CONSEJOS CYBER PANDA -->
+<section id="consejos" class="seccion-consejos">
+
+    <div class="encabezado-consejos">
+        <p class="etiqueta">🐼 BIBLIOTECA CYBER PANDA</p>
+
+        <h2>Consejos para protegerte en internet</h2>
+
+        <p>
+            Aprende a cuidar tu información personal y a reconocer
+            los peligros digitales con ayuda de Cyber Panda.
+        </p>
+    </div>
+
+    <!-- BUSCADOR -->
+    <div class="buscador-consejos">
+        <span>🔎</span>
+
+        <input
+            type="search"
+            id="buscador-consejos"
+            placeholder="Busca: contraseñas, phishing, WhatsApp..."
+            aria-label="Buscar consejos de ciberseguridad"
+        >
+    </div>
+
+    <p id="contador-consejos">
+        Explora nuestros 8 consejos de seguridad.
+    </p>
+
+<!-- TARJETAS DE CONSEJOS -->
+<div id="lista-consejos" class="lista-consejos">
+
+    <!-- CONSEJO 1 -->
+    <article class="tarjeta-consejo"
+        data-palabras="contraseñas seguras claves únicas autenticación doble factor cuentas">
+
+        <div class="icono-consejo">🔐</div>
+        <span class="categoria-consejo">SEGURIDAD DE CUENTAS</span>
+        <h3>Protege tus contraseñas</h3>
+
+        <p>
+            Crea contraseñas largas y diferentes para cada cuenta.
+            Evita utilizar fechas de nacimiento, nombres o datos fáciles de descubrir.
+        </p>
+
+        <button class="boton-consejo" aria-expanded="false">
+            Ver recomendación +
+        </button>
+
+        <div class="detalle-consejo oculto">
+            <p>
+                🛡️ Consejo de Panda: utiliza frases difíciles de adivinar,
+                guarda tus claves en un administrador de contraseñas
+                y activa la autenticación en dos pasos. Nunca compartas
+                tus contraseñas con otras personas.
+            </p>
+        </div>
+    </article>
+
+    <!-- CONSEJO 2 -->
+    <article class="tarjeta-consejo"
+        data-palabras="phishing estafas enlaces correos mensajes premios fraudes">
+
+        <div class="icono-consejo">🎣</div>
+        <span class="categoria-consejo">ESTAFAS DIGITALES</span>
+        <h3>Aprende a detectar el phishing</h3>
+
+        <p>
+            Los estafadores pueden hacerse pasar por bancos,
+            empresas o conocidos para conseguir tus datos personales.
+        </p>
+
+        <button class="boton-consejo" aria-expanded="false">
+            Ver recomendación +
+        </button>
+
+        <div class="detalle-consejo oculto">
+            <p>
+                🚨 Consejo de Panda: sospecha de mensajes que exigen
+                actuar inmediatamente, ofrecen premios inesperados
+                o solicitan información confidencial. No abras sus enlaces;
+                verifica siempre por los canales oficiales.
+            </p>
+        </div>
+    </article>
+
+    <!-- CONSEJO 3 -->
+    <article class="tarjeta-consejo"
+        data-palabras="whatsapp redes sociales cuentas códigos verificación privacidad">
+
+        <div class="icono-consejo">📱</div>
+        <span class="categoria-consejo">REDES SOCIALES</span>
+        <h3>Evita el robo de tus cuentas</h3>
+
+        <p>
+            Protege tus redes sociales y aplicaciones de mensajería.
+            Alguien podría intentar ingresar haciéndose pasar por ti.
+        </p>
+
+        <button class="boton-consejo" aria-expanded="false">
+            Ver recomendación +
+        </button>
+
+        <div class="detalle-consejo oculto">
+            <p>
+                🔒 Consejo de Panda: nunca compartas códigos de
+                verificación recibidos por SMS o WhatsApp. Activa
+                la verificación en dos pasos y revisa los dispositivos
+                que tienen acceso a tus cuentas.
+            </p>
+        </div>
+    </article>
+
+    <!-- CONSEJO 4 -->
+    <article class="tarjeta-consejo"
+        data-palabras="páginas falsas sitios web compras internet dominios navegación">
+
+        <div class="icono-consejo">🌐</div>
+        <span class="categoria-consejo">NAVEGACIÓN SEGURA</span>
+        <h3>Identifica páginas web falsas</h3>
+
+        <p>
+            Algunas páginas imitan el diseño de bancos y tiendas
+            conocidas para engañarte y robar tu información.
+        </p>
+
+        <button class="boton-consejo" aria-expanded="false">
+            Ver recomendación +
+        </button>
+
+        <div class="detalle-consejo oculto">
+            <p>
+                🔎 Consejo de Panda: revisa cuidadosamente el dominio,
+                comprueba que sea la dirección oficial y desconfía
+                de páginas con errores o direcciones extrañas.
+                Recuerda que HTTPS por sí solo no garantiza que un sitio sea legítimo.
+            </p>
+        </div>
+    </article>
+
+    <!-- CONSEJO 5 -->
+    <article class="tarjeta-consejo"
+        data-palabras="datos personales privacidad DNI dirección fotografías información identidad">
+
+        <div class="icono-consejo">🪪</div>
+        <span class="categoria-consejo">PRIVACIDAD DIGITAL</span>
+        <h3>Protege tu información personal</h3>
+
+        <p>
+            Tu DNI, dirección, teléfono, fotografías y ubicación
+            son datos que debes compartir con cuidado.
+        </p>
+
+        <button class="boton-consejo" aria-expanded="false">
+            Ver recomendación +
+        </button>
+
+        <div class="detalle-consejo oculto">
+            <p>
+                🐼 Consejo de Panda: evita publicar documentos,
+                ubicaciones en tiempo real o información privada.
+                Configura la privacidad de tus redes sociales y comparte
+                tus datos únicamente con servicios confiables.
+            </p>
+        </div>
+    </article>
+
+    <!-- CONSEJO 6 -->
+    <article class="tarjeta-consejo"
+        data-palabras="virus malware archivos descargas aplicaciones programas antivirus">
+
+        <div class="icono-consejo">🦠</div>
+        <span class="categoria-consejo">PROTECCIÓN DE DISPOSITIVOS</span>
+        <h3>Evita virus y archivos maliciosos</h3>
+
+        <p>
+            Los archivos y programas desconocidos pueden contener
+            software malicioso que afecte tu computadora o celular.
+        </p>
+
+        <button class="boton-consejo" aria-expanded="false">
+            Ver recomendación +
+        </button>
+
+        <div class="detalle-consejo oculto">
+            <p>
+                🛡️ Consejo de Panda: descarga aplicaciones desde
+                tiendas oficiales, evita archivos adjuntos inesperados
+                y utiliza herramientas de seguridad actualizadas.
+                No instales programas de procedencia desconocida.
+            </p>
+        </div>
+    </article>
+
+    <!-- CONSEJO 7 -->
+    <article class="tarjeta-consejo"
+        data-palabras="wifi público redes inalámbricas internet conexiones bancos datos">
+
+        <div class="icono-consejo">📶</div>
+        <span class="categoria-consejo">REDES Y CONEXIONES</span>
+        <h3>Conéctate con seguridad al Wi-Fi</h3>
+
+        <p>
+            Las redes públicas desconocidas pueden exponerte
+            a conexiones inseguras y sitios falsos.
+        </p>
+
+        <button class="boton-consejo" aria-expanded="false">
+            Ver recomendación +
+        </button>
+
+        <div class="detalle-consejo oculto">
+            <p>
+                🔐 Consejo de Panda: evita realizar operaciones
+                bancarias en redes Wi-Fi públicas desconocidas.
+                Desactiva la conexión automática y utiliza tus datos
+                móviles para actividades importantes cuando sea posible.
+            </p>
+        </div>
+    </article>
+
+    <!-- CONSEJO 8 -->
+    <article class="tarjeta-consejo"
+        data-palabras="actualizaciones sistema operativo celular computadora aplicaciones seguridad">
+
+        <div class="icono-consejo">🔄</div>
+        <span class="categoria-consejo">MANTENIMIENTO DIGITAL</span>
+        <h3>Mantén tus dispositivos actualizados</h3>
+
+        <p>
+            Las actualizaciones corrigen errores y vulnerabilidades
+            que podrían ser aprovechadas por delincuentes digitales.
+        </p>
+
+        <button class="boton-consejo" aria-expanded="false">
+            Ver recomendación +
+        </button>
+
+        <div class="detalle-consejo oculto">
+            <p>
+                ⚙️ Consejo de Panda: actualiza tu sistema operativo,
+                navegador y aplicaciones. Activa las actualizaciones
+                automáticas cuando sea posible y elimina los programas
+                que ya no utilizas.
+            </p>
+        </div>
+    </article>
+
+</div>
+
+    
+
+    <p id="sin-resultados" class="oculto">
+        🐼 No encontramos consejos con esa búsqueda.
+        Intenta escribir otra palabra.
+    </p>
+
+    <!-- MENSAJE DEL PANDA -->
+    <div class="mensaje-biblioteca">
+        <div class="panda-biblioteca">🐼</div>
+
+        <h3 id="mensaje-biblioteca">
+            ¡Cada pequeño cuidado te ayuda a navegar más seguro!
+        </h3>
+
+        <p>
+            Busca un consejo, descubre cómo aplicarlo
+            y comparte lo aprendido con tu familia.
+        </p>
+    </div>
+
+</section>
+
+<!-- ACERCA DE CYBER PANDA -->
+<section id="acerca-cyber" class="seccion-acerca">
+
+    <div class="panda-acerca">🐼</div>
+
+    <h2>¿Qué es CYBER PANDA?</h2>
+
+    <p>
+        CYBER PANDA es una plataforma web educativa que busca
+        concientizar a las personas sobre los riesgos digitales,
+        especialmente el phishing, mediante juegos, videos
+        y consejos prácticos de ciberseguridad.
+    </p>
+
+    <p>
+        Nuestro objetivo es fomentar hábitos digitales seguros
+        y ayudar a las personas a proteger su información personal.
+    </p>
+
+    <span>🛡️ Aprende, juega y navega con seguridad.</span>
+
+</section>
+
+<!-- PIE DE PAGINA CYBER PANDA -->
+<footer class="pie-pagina">
+    <p>© 2026 CYBER PANDA</p>
+</footer>
+
+<!-- ARCHIVOS JAVASCRIPT -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="script.js"></script>
+<script src="aventura.js"></script>
+<script src="aprendizaje.js"></script>
+<script src="panda3d.js"></script>
+
+<!-- REPRODUCTOR DE MUSICA CYBER PANDA -->
+<div id="music-player">
+
+    <button id="music-toggle" title="Reproducir o pausar">
+        ▶
+    </button>
+
+    <div class="music-info">
+        <strong>🐼 CYBER PANDA</strong>
+        <small id="music-status">Preparando música...</small>
+    </div>
+
+    <button id="music-mute" title="Silenciar">
+        🔊
+    </button>
+
+    <audio id="background-music" loop preload="auto">
+        <source src="musica/panda.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<script src="musica.js"></script>
+
+<script type="module" src="./auth-guard.js"></script>
+
+
+<!-- VENTANA PERSONALIZADA DE CIERRE DE SESIÓN -->
+<div id="modal-cerrar-sesion" class="modal-sesion" hidden>
+
+    <div class="panel-sesion">
+
+        <div class="sesion-icono">🐼</div>
+
+        <div class="sesion-etiqueta">CYBER PANDA SYSTEM</div>
+
+        <h2 id="titulo-sesion">¿CERRAR SESIÓN?</h2>
+
+        <p id="texto-sesion">
+            ¿Estás seguro de que deseas salir de tu cuenta?
+        </p>
+
+        <div class="sesion-botones" id="botones-sesion">
+
+            <button type="button" id="cancelar-sesion">
+                ← CANCELAR
+            </button>
+
+            <button type="button" id="confirmar-sesion">
+                🚪 SÍ, CERRAR SESIÓN
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

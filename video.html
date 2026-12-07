@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos educativos | CYBER PANDA</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #080d1c;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .pagina-video {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #10182b;
+            border: 1px solid #00eaff;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0,234,255,0.15);
+        }
+
+        .pagina-video h1 {
+            color: #00eaff;
+        }
+
+        .reproductor {
+            width: 100%;
+            max-width: 400px;
+            margin: 25px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #000;
+        }
+
+        .reproductor iframe {
+            display: block;
+            width: 100%;
+            height: 650px;
+            border: none;
+        }
+
+        .boton-regresar {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 25px;
+            background: #00c8e8;
+            color: #07111e;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        .boton-regresar:hover {
+            background: #00ffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="pagina-video">
+
+        <p>🐼 AULA EDUCATIVA CYBER PANDA</p>
+
+        <h1 id="titulo-video">VIDEO EDUCATIVO</h1>
+
+        <p>Aprende ciberseguridad y protege tu información.</p>
+
+        <div class="reproductor">
+            <iframe
+                id="reproductor-tiktok"
+                src=""
+                allow="autoplay; encrypted-media"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <a href="cyber-panda.html#videos-educativos"
+           class="boton-regresar">
+            🏠 REGRESAR A CYBER PANDA
+        </a>
+
+    </main>
+
+    <script>
+        const parametros = new URLSearchParams(window.location.search);
+
+        const video = parametros.get("video");
+
+        const titulo = parametros.get("titulo");
+
+        const reproductor = document.getElementById("reproductor-tiktok");
+
+        const encabezado = document.getElementById("titulo-video");
+
+        const videos = {
+    "1": "7535575704411376952",
+    "2": "7698812476132986134",
+    "3": "7442757598236937527"
+};
+
+        if (videos[video]) {
+            reproductor.src =
+                "https://www.tiktok.com/player/v1/" + videos[video];
+        } else {
+            encabezado.textContent = "VIDEO NO ENCONTRADO";
+        }
+
+        if (titulo) {
+            encabezado.textContent = titulo;
+        }
+    </script>
+
+</body>
+</html>

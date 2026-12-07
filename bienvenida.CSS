@@ -1,0 +1,640 @@
+
+:root {
+    --fondo: #050816;
+    --cian: #00f5ff;
+    --azul: #176bff;
+    --violeta: #a855f7;
+    --blanco: #ffffff;
+    --texto: #a9b8d0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    isolation: isolate;
+    background: var(--fondo);
+    color: var(--blanco);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* FONDO TECNOLÓGICO */
+.fondo-digital {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 20%, #07365c 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 80%, #32105a 0%, transparent 45%),
+        linear-gradient(135deg, #050816, #080d20 55%, #030510);
+}
+
+.rejilla {
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    opacity: 0.3;
+    background-image:
+        linear-gradient(#00f5ff24 1px, transparent 1px),
+        linear-gradient(90deg, #00f5ff24 1px, transparent 1px);
+    background-size: 48px 48px;
+    transform: perspective(600px) rotateX(55deg) scale(1.4);
+    animation: rejilla-movimiento 15s linear infinite;
+}
+
+.orb {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.48;
+}
+
+.orb-uno {
+    top: 10%;
+    left: -100px;
+    background: var(--cian);
+    animation: orb-flotar 8s ease-in-out infinite alternate;
+}
+
+.orb-dos {
+    right: -100px;
+    bottom: 5%;
+    background: var(--violeta);
+    animation: orb-flotar 10s ease-in-out infinite alternate-reverse;
+}
+
+.particulas {
+    position: absolute;
+    inset: 0;
+}
+
+.particula {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--cian);
+    box-shadow: 0 0 10px var(--cian);
+    animation: particula-flotar 8s ease-in-out infinite alternate;
+}
+
+/* CONTENIDO PRINCIPAL */
+.pantalla-bienvenida {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    text-align: center;
+    animation: aparecer 1s ease both;
+}
+
+.linea-escaneo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cian), transparent);
+    box-shadow: 0 0 20px var(--cian);
+    animation: escanear 6s linear infinite;
+    pointer-events: none;
+}
+
+.estado-sistema {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 10px 16px;
+    border: 1px solid #00f5ff55;
+    border-radius: 30px;
+    background: #00f5ff0c;
+    color: var(--cian);
+    font-size: 11px;
+    letter-spacing: 2px;
+    animation: aparecer 1s ease both;
+}
+
+.punto-activo,
+.indicador {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #00ff9d;
+    box-shadow: 0 0 12px #00ff9d;
+    animation: parpadeo 1.5s infinite;
+}
+
+.logo-panda {
+    display: flex;
+    width: 110px;
+    height: 110px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border: 1px solid #00f5ff88;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #102c48, #10102d);
+    box-shadow: 0 0 30px #00f5ff22, inset 0 0 25px #00f5ff10;
+    font-size: 65px;
+    animation: panda-flotar 4s ease-in-out infinite;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.logo-panda.panda-activo {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 0 45px #00f5ff77;
+}
+
+.texto-superior {
+    margin-bottom: 12px;
+    color: var(--texto);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.titulo-cyber {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 18px;
+    font-size: clamp(46px, 9vw, 100px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 3px;
+    animation: titulo-entrada 1s ease both;
+}
+
+.palabra-cyber {
+    color: var(--blanco);
+    text-shadow: 0 0 25px #ffffff22;
+}
+
+.palabra-panda {
+    color: var(--cian);
+    text-shadow: 0 0 25px #00f5ff88;
+}
+
+.separador-luz {
+    width: 140px;
+    height: 3px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--azul), var(--cian), var(--violeta));
+    box-shadow: 0 0 15px #00f5ff88;
+    animation: separador-expandir 1.5s ease both;
+}
+
+.descripcion {
+    max-width: 550px;
+    margin-bottom: 25px;
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    color: var(--cian);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.etiquetas span:nth-child(even) {
+    color: var(--violeta);
+}
+
+/* BOTÓN DE ENTRADA */
+.boton-entrar {
+    position: relative;
+    display: inline-flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    overflow: hidden;
+    padding: 0 28px;
+    border: 1px solid var(--cian);
+    border-radius: 10px;
+    background: linear-gradient(110deg, #075b91, #173a8c, #6128a4);
+    box-shadow: 0 0 25px #00f5ff22;
+    color: var(--blanco);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.boton-entrar:hover,
+.boton-entrar.boton-activo {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #00f5ff66;
+}
+
+.flecha {
+    color: var(--cian);
+    font-size: 25px;
+    transition: transform 0.3s;
+}
+
+.boton-entrar:hover .flecha {
+    transform: translateX(6px);
+}
+
+.texto-inferior {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 35px;
+    color: #75849e;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.pie-bienvenida {
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    left: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    color: #71809b;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.pie-bienvenida span {
+    color: var(--cian);
+}
+
+/* ANIMACIONES */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes titulo-entrada {
+    from { opacity: 0; transform: translateY(25px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes rejilla-movimiento {
+    from { background-position: 0 0; }
+    to { background-position: 0 48px; }
+}
+
+@keyframes orb-flotar {
+    from { transform: translate(0, 0); }
+    to { transform: translate(40px, -30px); }
+}
+
+@keyframes particula-flotar {
+    from { opacity: 0.15; transform: translateY(0); }
+    to { opacity: 1; transform: translateY(-25px); }
+}
+
+@keyframes panda-flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes escanear {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+@keyframes separador-expandir {
+    from { opacity: 0; width: 0; }
+    to { opacity: 1; width: 140px; }
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+/* DISEÑO PARA CELULARES */
+@media (max-width: 600px) {
+    .pantalla-bienvenida {
+        padding: 35px 18px 65px;
+    }
+
+    .estado-sistema {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .logo-panda {
+        width: 90px;
+        height: 90px;
+        font-size: 55px;
+    }
+
+    .titulo-cyber {
+        gap: 8px;
+        letter-spacing: 1px;
+    }
+
+    .texto-superior {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .descripcion {
+        font-size: 14px;
+    }
+
+    .etiquetas {
+        gap: 7px;
+        font-size: 9px;
+    }
+
+    .boton-entrar {
+        gap: 10px;
+        padding: 0 18px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .pie-bienvenida {
+        bottom: 12px;
+        font-size: 9px;
+    }
+}
+
+/* =====================================
+   CYBER PANDA - FORMULARIOS DE ACCESO
+===================================== */
+
+.pantalla-bienvenida form {
+    width: min(90%, 420px);
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    box-sizing: border-box;
+
+    background: rgba(10, 20, 45, 0.88);
+    border: 1px solid rgba(0, 238, 255, 0.35);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 25px rgba(0, 225, 255, 0.12),
+        inset 0 0 20px rgba(0, 225, 255, 0.04);
+}
+
+.pantalla-bienvenida form input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    box-sizing: border-box;
+
+    color: white;
+    background: #0b1530;
+
+    border: 1px solid #263b60;
+    border-radius: 9px;
+
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.pantalla-bienvenida form input:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 12px rgba(0, 234, 255, 0.3);
+}
+
+.pantalla-bienvenida form input::placeholder {
+    color: #91a4c4;
+}
+
+.pantalla-bienvenida form button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 5px;
+
+    color: white;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    background: linear-gradient(100deg, #007fbd, #7138cf);
+    border: 1px solid #00eaff;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pantalla-bienvenida form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(0, 234, 255, 0.4);
+}
+
+.pantalla-bienvenida a {
+    color: #00eaff;
+    text-decoration: none;
+}
+
+.pantalla-bienvenida a:hover {
+    color: #b56cff;
+}
+
+#mensaje-registro,
+#mensaje-login {
+    color: #00eaff;
+    font-size: 14px;
+    margin: 12px auto;
+    max-width: 420px;
+}
+#mensaje-registro {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 16px;
+    color: #00eaff;
+    background: rgba(0, 234, 255, 0.08);
+    border: 1px solid #00eaff;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 234, 255, 0.18);
+    text-align: center;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+@media (max-width: 500px) {
+    .pantalla-bienvenida form {
+        width: 92%;
+        padding: 20px;
+    }
+}
+
+/* =====================================
+   PANDA INTERACTIVO CYBER PANDA
+===================================== */
+
+.panda-acceso {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 25px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    filter: drop-shadow(0 0 15px rgba(0, 234, 255, 0.3));
+}
+
+.cara-panda {
+    width: 105px;
+    height: 100px;
+    position: relative;
+    background: #f4f5fa;
+    border: 4px solid #10182c;
+    border-radius: 48% 48% 45% 45%;
+    z-index: 2;
+}
+
+.oreja {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background: #111522;
+    border-radius: 50%;
+    top: 4px;
+    z-index: 1;
+}
+
+.oreja-izquierda {
+    left: 12px;
+}
+
+.oreja-derecha {
+    right: 12px;
+}
+
+.mancha {
+    position: absolute;
+    width: 29px;
+    height: 38px;
+    background: #171923;
+    border-radius: 50%;
+    top: 27px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(18deg);
+}
+
+.ojo-izquierdo {
+    left: 13px;
+}
+
+.ojo-derecho {
+    right: 13px;
+    transform: rotate(-18deg);
+}
+
+.ojo {
+    width: 9px;
+    height: 13px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.nariz-panda {
+    position: absolute;
+    width: 17px;
+    height: 12px;
+    background: #171923;
+    border-radius: 50%;
+    top: 65px;
+    left: 40px;
+    z-index: 3;
+}
+
+.boca-panda {
+    position: absolute;
+    width: 15px;
+    height: 9px;
+    border-bottom: 3px solid #171923;
+    border-radius: 50%;
+    top: 76px;
+    left: 41px;
+}
+
+.mano {
+    position: absolute;
+    width: 37px;
+    height: 32px;
+    background: #171923;
+    border: 3px solid #f4f5fa;
+    border-radius: 45%;
+    top: 35px;
+    z-index: 5;
+    opacity: 0;
+    transition: 0.35s ease;
+}
+
+.mano-izquierda {
+    left: -8px;
+    transform: translate(0, 35px) rotate(-25deg);
+}
+
+.mano-derecha {
+    right: -8px;
+    transform: translate(0, 35px) rotate(25deg);
+}
+
+/* CUANDO EL PANDA SE TAPA LOS OJOS */
+
+.panda-acceso.tapando .ojo {
+    opacity: 0;
+}
+
+.panda-acceso.tapando .mano {
+    opacity: 1;
+}
+
+.panda-acceso.tapando .mano-izquierda {
+    transform: translate(17px, -10px) rotate(35deg);
+}
+
+.panda-acceso.tapando .mano-derecha {
+    transform: translate(-17px, -10px) rotate(-35deg);
+}
+.texto-plataforma {
+    font-size: 13px;
+}
+

@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | CYBER PANDA</title>
+    <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="menu-admin">
+        <div class="logo-admin">
+            <span>🐼</span>
+            <div>
+                <h2>CYBER PANDA</h2>
+                <small>CENTRO DE CONTROL</small>
+            </div>
+        </div>
+
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        <a href="#" class="menu-enlace activo">▦ Dashboard</a>
+        <a href="#usuarios" class="menu-enlace">♙ Usuarios</a>
+        <a href="#estadisticas" class="menu-enlace">▤ Estadísticas</a>
+
+        <div class="admin-perfil">
+            <div class="avatar-admin">A</div>
+            <div>
+                <strong>Administrador</strong>
+                <small>Acceso privado</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="contenido-admin">
+
+        <header class="encabezado-admin">
+            <a href="./cyber-panda.html" class="boton-regresar">
+    ← VOLVER A CYBER PANDA
+</a>
+<button id="btn-cerrar-sesion" class="boton-cerrar">
+    ⏻ CERRAR SESIÓN
+</button>
+            <div>
+                <p class="subtitulo">SISTEMA DE ADMINISTRACIÓN</p>
+                <h1>Panel de control</h1>
+                <p>Bienvenido al centro de administración de CYBER PANDA.</p>
+            </div>
+
+            <div class="estado-sistema">
+                <span class="punto-online"></span>
+                SISTEMA ACTIVO
+            </div>
+        </header>
+
+        <section class="bienvenida-admin">
+            <div>
+                <span>🐼 PANEL DE ADMINISTRADOR</span>
+                <h2>¡Hola, administrador!</h2>
+                <p>Supervisa los registros y la actividad de los usuarios.</p>
+            </div>
+            <div class="icono-decorativo">⌘</div>
+        </section>
+
+        <section class="estadisticas-admin" id="estadisticas">
+
+            <article class="tarjeta-estadistica">
+                <div class="icono-tarjeta">♙</div>
+                <p>Usuarios registrados</p>
+                <h2 id="total-usuarios">0</h2>
+                <small>Total de cuentas creadas</small>
+            </article>
+
+            <article class="tarjeta-estadistica">
+                <div class="icono-tarjeta verde">✓</div>
+                <p>Correos confirmados</p>
+                <h2 id="total-confirmados">0</h2>
+                <small>Cuentas verificadas</small>
+            </article>
+
+        </section>
+
+        <section class="seccion-usuarios" id="usuarios">
+
+            <div class="titulo-seccion">
+                <div>
+                    <h2>Gestión de usuarios</h2>
+                    <p>Consulta las cuentas registradas en CYBER PANDA.</p>
+                </div>
+
+                <button class="boton-actualizar" id="btn-actualizar">
+                    ↻ ACTUALIZAR
+                </button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-admin">
+                    <thead>
+                        <tr>
+                            <th>USUARIO / CORREO</th>
+                            <th>FECHA DE REGISTRO</th>
+                            <th>ÚLTIMO ACCESO</th>
+                            <th>ESTADO</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-usuarios">
+                        <tr>
+                            <td colspan="4">Cargando usuarios...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="mensaje-admin" class="mensaje-admin"></p>
+
+        </section>
+
+        <footer class="pie-admin">
+            <span>© 2026 CYBER PANDA</span>
+            <span>SEGURIDAD · TECNOLOGÍA · APRENDIZAJE</span>
+        </footer>
+
+    </main>
+</div>
+
+<script type="module" src="./admin.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER PANDA | Simulador de Ciberataques</title>
+    <link rel="stylesheet" href="cave-panda.css">
+</head>
+<body>
+
+    <canvas id="lluvia-pixeles"></canvas>
+
+    <header class="barra-superior">
+        <div class="logo">🐼 CYBER PANDA</div>
+        <div class="estado-conexion">
+            <span class="punto-verde"></span>
+            SIMULADOR EDUCATIVO
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+<!-- ANUNCIO DE EMERGENCIA -->
+<div id="anuncio-emergencia" class="anuncio-emergencia" hidden>
+
+    <div class="emergencia-contenido">
+
+        <div class="emergencia-icono">🚨</div>
+
+        <h2>¡ALERTA! ¡ESTÁS BAJO ATAQUE!</h2>
+
+        <p id="mensaje-emergencia">
+            Se ha detectado una amenaza en tu computadora.
+        </p>
+
+        <span class="emergencia-etiqueta">
+            SISTEMA DE SEGURIDAD ACTIVADO
+        </span>
+        <button id="btn-cerrar-emergencia">
+    ENTENDIDO, DEFENDER MI COMPUTADORA
+</button>
+
+    </div>
+
+</div>
+
+
+        <section id="pantalla-inicio" class="pantalla-inicio">
+
+            <div class="icono-inicio">🛡️</div>
+
+            <p class="etiqueta">CENTRO DE CIBERSEGURIDAD</p>
+
+            <h1>¿ESTÁS PREPARADO<br>
+                PARA UN CIBERATAQUE?</h1>
+
+            <p class="descripcion">
+                Tu computadora está a punto de recibir un ataque.
+                Analiza las amenazas, toma decisiones y protege
+                tu información.
+            </p>
+
+            <div class="datos-inicio">
+                <span>⚠️ Ataques simulados</span>
+                <span>🔐 Protección de datos</span>
+                <span>🧠 Decisiones interactivas</span>
+            </div>
+
+           <button id="btn-iniciar">
+    VER CÓMO SE JUEGA
+</button>
+
+            <p class="nota">
+                Experiencia ficticia. No se accede a archivos reales.
+            </p>
+
+        
+        
+        </section> <!-- TERMINA PANTALLA INICIAL -->
+
+        <!-- =================================
+             PANTALLA DE INSTRUCCIONES
+        ================================== -->
+
+        
+<section id="pantalla-instrucciones" class="pantalla-instrucciones" hidden>
+
+    <p class="etiqueta">GUÍA DEL JUGADOR</p>
+
+    <h2>🐼 ¿CÓMO JUGAR A CYBER PANDA?</h2>
+
+    <p class="descripcion">
+        ¡Tu computadora está en peligro! Tu misión es ayudar a Panda
+        a detener los ataques y proteger toda su información.
+    </p>
+
+    <div class="instrucciones-grid">
+
+        <div class="instruccion">
+            <span>🚨</span>
+            <h3>1. OBSERVA EL AVISO</h3>
+            <p>
+                Lee con atención el mensaje que aparece en la pantalla.
+                Allí descubrirás qué problema está ocurriendo.
+            </p>
+        </div>
+
+        <div class="instruccion">
+            <span>🔍</span>
+            <h3>2. DESCUBRE EL PELIGRO</h3>
+            <p>
+                Identifica qué tipo de ataque está intentando
+                entrar en tu computadora.
+            </p>
+        </div>
+
+        <div class="instruccion">
+            <span>🛡️</span>
+            <h3>3. ELIGE UNA RESPUESTA</h3>
+            <p>
+                Lee las opciones disponibles y selecciona
+                la que creas que protege mejor tu computadora.
+            </p>
+        </div>
+
+        <div class="instruccion">
+            <span>🔐</span>
+            <h3>4. PROTEGE TUS DATOS</h3>
+            <p>
+                Evita que los atacantes dañen tus documentos,
+                fotografías y contraseñas ficticias.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="reglas-juego">
+        <h3>📋 REGLAS DEL JUEGO</h3>
+        <p>⭐ Si eliges la respuesta correcta, ganas puntos.</p>
+        <p>❤️ Si te equivocas, tu nivel de integridad disminuye.</p>
+        <p>⚠️ Si recibes demasiados ataques, puedes perder la partida.</p>
+        <p>🏆 Al terminar, podrás ver tu resultado final.</p>
+    </div>
+
+    <div class="aviso-simulacion">
+        💡 IMPORTANTE: Este juego es una simulación educativa.
+        No afecta tu computadora ni utiliza archivos reales.
+    </div>
+
+    <button id="btn-comenzar">
+        ¡COMENZAR EL JUEGO! 🐼
+    </button>
+
+</section>
+
+        <!-- =================================
+             PANEL DE SIMULACIÓN
+        ================================== -->
+
+        <section id="panel-simulacion" hidden>
+
+            <div class="titulo-panel">
+
+                <div>
+                    <p class="etiqueta">OPERACIONES DIGITALES</p>
+                    <h2>CENTRO DE SEGURIDAD</h2>
+                </div>
+                <span id="estado-ataque" class="estado-alerta">
+    SISTEMA EN OBSERVACIÓN
+</span>
+            </div>
+                        <div id="zona-nivel" class="zona-nivel">
+                <span id="icono-nivel">🎣</span>
+                <div>
+                    <p id="etiqueta-nivel">NIVEL 1</p>
+                    <h2 id="nombre-nivel">ATAQUE DE PHISHING</h2>
+                </div>
+            </div>
+
+            <div class="estadisticas">
+
+                <div class="tarjeta">
+    <span>🎮 NIVEL ACTUAL</span>
+    <strong id="nivel-actual">1 / 5</strong>
+</div>
+
+
+                <div class="tarjeta">
+                    <span>❤️ INTEGRIDAD</span>
+                    <strong id="integridad">100%</strong>
+                </div>
+
+                <div class="tarjeta">
+                    <span>📁 DATOS PROTEGIDOS</span>
+                    <strong id="datos-protegidos">100%</strong>
+                </div>
+
+                <div class="tarjeta">
+                    <span>⚠️ AMENAZAS</span>
+                    <strong id="amenazas">0</strong>
+                </div>
+
+                <div class="tarjeta">
+                    <span>⭐ PUNTUACIÓN</span>
+                    <strong id="puntuacion">0</strong>
+                </div>
+
+            </div>
+
+            <div class="zona-principal">
+
+                <section class="panel-amenazas">
+
+                    <h3>🚨 MONITOREO DE AMENAZAS</h3>
+
+                    <div id="alerta-ataque" class="alerta-ataque">
+                        Esperando actividad sospechosa...
+                    </div>
+
+                    <div id="registro-eventos" class="registro">
+                        <p>> Centro de seguridad iniciado.</p>
+                    </div>
+
+                </section>
+
+                <section class="panel-datos">
+
+                    <h3>📂 INFORMACIÓN DEL DISPOSITIVO</h3>
+
+                    <div class="archivo">
+                        <span>📁 Documentos</span>
+                        <strong id="estado-documentos">PROTEGIDOS</strong>
+                    </div>
+
+                    <div class="archivo">
+                        <span>🖼️ Fotografías</span>
+                        <strong id="estado-fotos">PROTEGIDAS</strong>
+                    </div>
+
+                    <div class="archivo">
+                        <span>🔑 Contraseñas</span>
+                        <strong id="estado-claves">PROTEGIDAS</strong>
+                    </div>
+
+                    <div class="archivo">
+                        <span>💳 Datos bancarios ficticios</span>
+                        <strong id="estado-banco">PROTEGIDOS</strong>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <section class="panel-decision">
+
+                <p class="etiqueta">CENTRO DE RESPUESTA</p>
+
+                <h3 id="titulo-decision">
+                    Esperando el primer incidente...
+                </h3>
+
+                <p id="descripcion-decision">
+                    Prepárate para tomar decisiones de seguridad.
+                </p>
+
+                <!-- CORREO SOSPECHOSO: MISIÓN 1 -->
+<div id="correo-mision" class="correo-mision" hidden>
+
+    <div class="correo-cabecera">
+        <span>📩 BANDEJA DE ENTRADA</span>
+        <span class="correo-alerta">⚠ CORREO SOSPECHOSO</span>
+    </div>
+
+    <div class="correo-datos">
+        <p><strong>De:</strong> seguridad@cuenta-verificacion.net</p>
+        <p><strong>Asunto:</strong> ¡Tu cuenta será bloqueada!</p>
+        <p><strong>Fecha:</strong> Hoy, 09:42 a. m.</p>
+    </div>
+    <div class="pistas-correo">
+    <p>🔍 SELECCIONA UNA PISTA PARA INVESTIGAR:</p>
+
+    <p id="progreso-pistas" class="progreso-pistas">
+        PISTAS DESCUBIERTAS: 0 / 3
+    </p>
+
+    <button type="button" class="btn-pista" data-pista="remitente">
+        📧 INVESTIGAR REMITENTE
+    </button>
+
+    <button type="button" class="btn-pista" data-pista="asunto">
+        ⚠️ INVESTIGAR ASUNTO
+    </button>
+
+    <button type="button" class="btn-pista" data-pista="enlace">
+        🔗 INVESTIGAR ENLACE
+    </button>
+
+    <div id="resultado-pista" class="resultado-pista">
+        Selecciona una pista para comenzar el análisis.
+    </div>
+</div>
+
+    <div class="correo-investigacion">
+    🔎 INVESTIGACIÓN DIGITAL
+    <p>Analiza el remitente, el asunto y el enlace. Busca señales de engaño antes de defender tu computadora.</p>
+</div>
+
+    <div class="correo-mensaje">
+        <h3>Estimado usuario:</h3>
+        <p>Hemos detectado un problema con tu cuenta. Debes verificar tus datos inmediatamente para evitar que sea suspendida.</p>
+        <p>Haz clic en el siguiente enlace para confirmar tu contraseña:</p>
+        <span class="correo-enlace">http://verificacion-cuenta-falsa.com</span>
+        <p>Atentamente,<br>Equipo de Seguridad.</p>
+    </div>
+
+</div>
+
+<!-- BIENVENIDA DEL PANDA GUÍA -->
+<div id="pc-guia" class="pc-guia" hidden>
+
+    <div class="pc-guia-personaje">
+        🐼
+    </div>
+
+    <div class="pc-guia-dialogo">
+
+        <span class="pc-guia-etiqueta">ASISTENTE CAVE PANDA</span>
+
+        <h2>¡Hola, agente de seguridad!</h2>
+
+        <p>
+            Bienvenido a tu computadora de práctica del año 2025.
+            Hoy aprenderás a proteger un equipo frente a amenazas digitales.
+        </p>
+
+        <p>
+            Primero revisa las aplicaciones, investiga los mensajes
+            sospechosos y aprende a utilizar las herramientas de seguridad.
+        </p>
+
+        <h3>🎯 TU MISIÓN</h3>
+
+        <ul>
+            <li>Investigar el correo electrónico.</li>
+            <li>Analizar los archivos sospechosos.</li>
+            <li>Utilizar el antivirus.</li>
+            <li>Proteger la conexión de red.</li>
+        </ul>
+
+        <button type="button" id="pc-comenzar-mision">
+            🖥️ ENTRAR A LA COMPUTADORA
+        </button>
+
+    </div>
+
+</div>
+
+<!-- COMPUTADORA DE PRÁCTICA - 2025 -->
+<div id="laboratorio-archivos" class="laboratorio-archivos" hidden>
+
+    <div class="pc2025">
+
+        <!-- BARRA SUPERIOR -->
+        <div class="pc2025-top">
+            <span>🐼 CAVE PANDA OS</span>
+            <span>PC-2025 | CENTRO DE SEGURIDAD</span>
+            <span>● SISTEMA ACTIVO</span>
+        </div>
+
+        <!-- ESCRITORIO -->
+        <div class="pc2025-escritorio">
+
+            <!-- PISTAS DE LA MISIÓN -->
+<div class="pc-pistas">
+    <h3>🕵️ MISIÓN 2: DETENER EL MALWARE</h3>
+
+    <p>
+        Una amenaza ha entrado en tu computadora.
+        Investiga las aplicaciones y protege el sistema.
+    </p>
+
+    <div class="pc-pista-actual">
+    <strong id="pc-pista-titulo">💡 PISTA 1</strong>
+
+    <span id="pc-pista-texto">
+        Revisa tu correo. Podrías encontrar un mensaje con un archivo peligroso.
+    </span>
+</div>
+
+<div class="pc-progreso-mision">
+    <strong>📋 PROGRESO DE LA MISIÓN</strong>
+
+    <p id="pc-progreso-texto">0 de 4 objetivos completados</p>
+
+    <div class="pc-progreso-fondo">
+        <div id="pc-progreso-barra"></div>
+    </div>
+</div>
+
+    <div class="pc-objetivo">
+        <strong>OBJETIVOS:</strong>
+        <ul>
+            <li>Investigar el correo sospechoso.</li>
+            <li>Identificar el archivo malicioso.</li>
+            <li>Desconectar la red si detectas una amenaza.</li>
+            <li>Usar Seguridad para analizar y poner el malware en cuarentena.</li>
+        </ul>
+    </div>
+</div>
+
+            <div class="pc-icono" data-app="correo">
+                <span>📧</span>
+                <small>Correo</small>
+            </div>
+
+            <div class="pc-icono" data-app="archivos">
+                <span>📁</span>
+                <small>Archivos</small>
+            </div>
+
+            <div class="pc-icono" data-app="navegador">
+                <span>🌐</span>
+                <small>Internet</small>
+            </div>
+
+            <div class="pc-icono" data-app="seguridad">
+                <span>🛡️</span>
+                <small>Seguridad</small>
+            </div>
+
+            <div class="pc-icono" data-app="red">
+                <span>📶</span>
+                <small>Red</small>
+            </div>
+
+            <div class="pc-icono" data-app="cuenta">
+                <span>🔑</span>
+                <small>Mi cuenta</small>
+            </div>
+
+            <!-- PANEL CENTRAL -->
+            <div class="pc2025-bienvenida">
+                <div class="pc-logo">🐼</div>
+
+                <h2>CENTRO DE OPERACIONES</h2>
+
+                <p>Computadora de práctica · 2025</p>
+
+                <div class="pc-estado">
+                    <span>● SISTEMA OPERATIVO</span>
+                    <span>PROTECCIÓN PENDIENTE</span>
+                </div>
+
+                <p class="pc-instruccion">
+                    Abre las aplicaciones del escritorio para
+                    configurar la seguridad de tu computadora.
+                </p>
+            </div>
+
+            <!-- VENTANA DE APLICACIONES -->
+            <div id="pc-ventana" class="pc2025-ventana" hidden>
+
+                <div class="pc-ventana-cabecera">
+                    <span id="pc-ventana-titulo">Aplicación</span>
+
+                    <button type="button" id="pc-cerrar-ventana">
+                        ✕
+                    </button>
+                </div>
+
+                <div id="pc-ventana-contenido" class="pc-ventana-contenido">
+                </div>
+
+            </div>
+
+            <!-- ALERTAS DEL SISTEMA -->
+            <div id="pc-alertas" class="pc2025-alertas">
+            </div>
+
+            <!-- BARRA INFERIOR -->
+            <div class="pc2025-barra">
+
+                <button type="button" id="pc-inicio">
+                    🐼
+                </button>
+
+                <span>▰</span>
+                <span>🛡️</span>
+                <span>📶</span>
+
+                <span class="pc2025-reloj">2025</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ELEMENTOS ANTIGUOS TEMPORALES PARA COMPATIBILIDAD CON JS -->
+    <div hidden>
+        <span id="progreso-archivos">0 / 3</span>
+
+        <button class="btn-archivo" data-archivo="documento"></button>
+        <button class="btn-archivo" data-archivo="actualizacion"></button>
+        <button class="btn-archivo" data-archivo="imagen"></button>
+
+        <div id="resultado-archivo"></div>
+
+        <div id="cuarentena-archivos">
+            <button type="button" id="btn-cuarentena"></button>
+        </div>
+    </div>
+
+</div>
+
+
+<div id="opciones-defensa" class="opciones">
+</div>
+
+            </section>
+
+        </section>
+        <!-- ANUNCIO DE NIVEL COMPLETADO -->
+<section id="anuncio-nivel-2" class="anuncio-nivel" hidden>
+
+    <div class="anuncio-contenido">
+        <div class="anuncio-icono">🐼🏆</div>
+
+        <p class="etiqueta">MISIÓN COMPLETADA</p>
+
+        <h2>¡FELICIDADES, AGENTE PANDA!</h2>
+
+        <p>
+            ¡Has superado el nivel 2!
+            Tu computadora está protegida.
+        </p>
+
+        <h3>🚀 ¿ESTÁS PREPARADO?</h3>
+
+        <p>Te espera el desafío final de ciberseguridad.</p>
+
+        <button id="btn-continuar-nivel-3">
+            CONTINUAR AL NIVEL 3
+        </button>
+    </div>
+
+</section>
+
+        <section id="pantalla-final" hidden>
+
+            <div class="icono-inicio">🏆</div>
+
+            <p class="etiqueta">INFORME DE SEGURIDAD</p>
+
+            <h2>SIMULACIÓN FINALIZADA</h2>
+
+            <p id="mensaje-final"></p>
+
+            <h1 id="resultado-final">0 PUNTOS</h1>
+
+            <button id="btn-reiniciar">
+                REPETIR SIMULACIÓN
+            </button>
+
+            <button id="btn-volver-cyber">
+    🐼 VOLVER A CYBER PANDA
+</button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        CYBER PANDA © 2026 | SIMULADOR EDUCATIVO DE CIBERSEGURIDAD
+    </footer>
+
+    <script src="cave-panda.js"></script>
+
+</body>
+</html>
+
+

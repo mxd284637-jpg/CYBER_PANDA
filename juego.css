@@ -1,0 +1,2665 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 20% 20%, #25104d, transparent 40%),
+        radial-gradient(circle at 80% 80%, #092c55, transparent 40%),
+        #050816;
+}
+
+.contenedor-juego {
+    width: 100%;
+    max-width: 1100px;
+    text-align: center;
+}
+
+.encabezado h1 {
+    color: #00f5ff;
+    font-size: clamp(28px, 5vw, 42px);
+    text-shadow: 0 0 20px #00f5ff88;
+    letter-spacing: 3px;
+}
+
+.encabezado p {
+    margin-top: 8px;
+    color: #a9b8d0;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.marcador {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0 15px;
+    padding: 15px;
+    border: 1px solid #00f5ff55;
+    border-radius: 12px;
+    background: #101a35cc;
+}
+
+.marcador div {
+    color: #b8c9e8;
+    font-size: 13px;
+}
+
+.marcador strong {
+    margin-left: 7px;
+    color: #00f5ff;
+    font-size: 20px;
+}
+
+.zona-juego {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 2px solid #00cfff;
+    border-radius: 12px;
+    background: #070b19;
+    box-shadow: 0 0 30px #007bff44;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: pan-y;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.controles button,
+.mensaje button {
+    min-height: 46px;
+    padding: 0 25px;
+    border: 1px solid #00f5ff;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #075b91, #512a9b);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+
+.controles button:hover,
+.mensaje button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #00f5ff88;
+}
+
+.instrucciones {
+    margin: 20px 0;
+    color: #a9b8d0;
+    font-size: 13px;
+}
+
+.volver {
+    display: inline-block;
+    margin-top: 10px;
+    color: #00f5ff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.mensaje {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #050816eF;
+    text-align: center;
+}
+
+.mensaje h2 {
+    color: #00f5ff;
+    font-size: clamp(22px, 5vw, 38px);
+    text-shadow: 0 0 15px #00f5ff88;
+}
+
+.mensaje p {
+    color: #c5d3e8;
+}
+
+.oculto {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .marcador {
+        gap: 15px;
+    }
+
+    .marcador div {
+        font-size: 11px;
+    }
+
+    .marcador strong {
+        font-size: 16px;
+    }
+}
+
+
+/* PERSONAJES FUERA DEL AREA DEL JUEGO */
+
+.contenedor-juego {
+    max-width: 1100px;
+}
+
+.escenario-juego {
+    position: relative;
+    width: 100%;
+}
+
+.zona-juego {
+    width: 100%;
+    flex: none;
+}
+
+.personaje-lateral {
+    position: absolute;
+    top: 50%;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #00eaff;
+    text-align: center;
+    z-index: 5;
+}
+
+.personaje-izquierdo {
+    left: -125px;
+    transform: translateY(-50%);
+}
+
+.personaje-derecho {
+    right: -125px;
+    transform: translateY(-50%);
+}
+
+.personaje-lateral span {
+    font-size: 65px;
+    display: block;
+    animation: personajeBaila 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #00eaff);
+}
+
+.personaje-derecho span {
+    animation-delay: 0.5s;
+}
+
+.personaje-lateral p {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@keyframes personajeBaila {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+/* EN PANTALLAS PEQUEÑAS */
+@media (max-width: 1100px) {
+    .personaje-lateral {
+        display: none;
+    }
+}
+
+/* MARCADORES MULTIJUGADOR */
+
+.marcador-multijugador {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.marcador-jugador {
+    flex: 1;
+    min-width: 160px;
+    padding: 12px;
+    border: 2px solid #00eaff;
+    border-radius: 12px;
+    background: rgba(8, 20, 50, 0.85);
+    box-shadow: 0 0 12px #00eaff55;
+}
+
+.jugador-2 {
+    border-color: #ff4b9b;
+    box-shadow: 0 0 12px #ff4b9b55;
+}
+
+.marcador-jugador h3 {
+    margin-bottom: 8px;
+    color: #00eaff;
+}
+
+.jugador-2 h3 {
+    color: #ff4b9b;
+}
+
+.marcador-jugador p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.marcador-jugador small {
+    display: block;
+    margin-top: 8px;
+    color: #aab8d4;
+    font-weight: bold;
+}
+/* MENSAJES INDEPENDIENTES DE CADA JUGADOR */
+
+.mensaje-jugador {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: rgba(5, 8, 22, 0.92);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.mensaje-jugador-1 {
+    left: 0;
+    border-right: 2px solid #00eaff;
+}
+
+.mensaje-jugador-2 {
+    right: 0;
+    border-left: 2px solid #ff4b9b;
+}
+
+.mensaje-jugador h2 {
+    font-size: clamp(22px, 3vw, 32px);
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff88;
+    font-weight: 900;
+}
+
+.mensaje-jugador-2 h2 {
+    color: #ff4b9b;
+    text-shadow: 0 0 10px #ff4b9b, 0 0 20px #ff4b9b88;
+}
+
+.mensaje-jugador p {
+    font-size: clamp(17px, 2.2vw, 23px);
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ffffff88;
+}
+
+.mensaje-jugador button {
+    pointer-events: auto;
+    padding: 10px 15px;
+    border: 1px solid #00eaff;
+    border-radius: 8px;
+    background: #075b91;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mensaje-jugador-2 button {
+    border-color: #ff4b9b;
+    background: #8b2458;
+}
+
+.mensaje-jugador.oculto {
+    display: none;
+}
+/* PANTALLA FINAL DE RESULTADOS */
+.pantalla-resultados {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: rgba(2, 5, 20, 0.96);
+    overflow-y: auto;
+}
+
+.pantalla-resultados.oculto {
+    display: none;
+}
+
+.panel-resultados {
+    width: 95%;
+    max-width: 650px;
+    padding: 25px;
+    text-align: center;
+    background: #10152d;
+    border: 2px solid #00eaff;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #00eaff88;
+    color: white;
+}
+
+.panel-resultados h1 {
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff;
+}
+
+.panel-resultados h2 {
+    color: #ffdf5d;
+    margin: 15px 0;
+}
+
+.panel-resultados h3 {
+    color: #ff4b9b;
+    margin-top: 20px;
+}
+
+#ranking-jugadores {
+    padding: 12px;
+    margin-top: 10px;
+    background: #080d20;
+    border: 1px solid #34466e;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+#btn-cyber-panda {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #00eaff;
+    color: #07101d;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00eaff88;
+}
+
+#btn-cyber-panda:hover {
+    background: #ff4b9b;
+    color: white;
+}
+/* VIDAS A LOS COSTADOS DEL JUEGO */
+.vidas-lateral {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 22px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #00eaff;
+    z-index: 5;
+}
+
+.vidas-izquierdo {
+    left: 5px;
+}
+
+.vidas-derecho {
+    right: 5px;
+    border-color: #ff4b9b;
+}
+/* PERSONAJE HELADITO DE FRESA */
+.helado-fresa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100px;
+    height: 120px;
+    margin: 10px auto;
+    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.4));
+    animation: flotarFresa 2s ease-in-out infinite;
+}
+
+.helado-fresa .helado-cara {
+    font-size: 48px;
+    z-index: 2;
+    filter: drop-shadow(0 0 10px #ff4b78);
+}
+
+.helado-fresa .helado-cuerpo {
+    font-size: 55px;
+    margin-top: -12px;
+    z-index: 1;
+}
+
+@keyframes flotarFresa {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+/* PERSONAJE HELADITO DE ARÁNDANO */
+.helado-arandano {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100px;
+    height: 120px;
+    margin: 10px auto;
+    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.4));
+    animation: flotarArandano 2s ease-in-out infinite;
+}
+
+.helado-arandano .arandano-cara {
+    font-size: 48px;
+    z-index: 2;
+    filter: drop-shadow(0 0 12px #398cff);
+}
+
+.helado-arandano .arandano-cuerpo {
+    font-size: 55px;
+    margin-top: -12px;
+    z-index: 1;
+}
+
+@keyframes flotarArandano {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+/* =========================================
+   PANTALLA DE INTRO - CYBER PANDA
+========================================= */
+
+.pantalla-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 25px 15px;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(0, 234, 255, 0.12), transparent 55%),
+        radial-gradient(ellipse at 15% 15%, rgba(140, 50, 255, 0.13), transparent 40%),
+        #050816;
+
+    font-family: Arial, sans-serif;
+}
+
+.intro-panel {
+
+    box-sizing: border-box;
+flex-shrink: 0;
+margin: auto 0;
+    width: 100%;
+    max-width: 750px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    background: rgba(8, 15, 35, 0.96);
+
+    border: 2px solid #00eaff;
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 15px rgba(0, 234, 255, 0.25),
+        inset 0 0 20px rgba(0, 234, 255, 0.05);
+}
+
+/* TITULO */
+
+.intro-panel h1 {
+    margin: 0;
+
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    color: #00eaff;
+
+    text-shadow: 0 0 15px rgba(0, 234, 255, 0.6);
+}
+
+.intro-panel h2 {
+    margin-top: 10px;
+    margin-bottom: 25px;
+
+    color: #ff4bdb;
+
+    font-size: 18px;
+    letter-spacing: 5px;
+}
+
+/* DESCRIPCION */
+
+.intro-descripcion {
+    color: #d0defe;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    max-width: 550px;
+    margin: 0 auto 25px;
+}
+
+/* TARJETAS DE JUGADORES */
+
+.intro-jugadores {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    margin: 25px 0;
+}
+
+.intro-control {
+    flex: 1;
+    min-width: 220px;
+    max-width: 300px;
+
+    padding: 20px;
+
+    background: #101a34;
+
+    border-radius: 14px;
+    border: 1px solid;
+}
+
+.jugador-1 {
+    border-color: #00eaff;
+
+    box-shadow: inset 0 0 12px rgba(0, 234, 255, 0.06);
+}
+
+.jugador-2 {
+    border-color: #ff4b9b;
+
+    box-shadow: inset 0 0 12px rgba(255, 75, 155, 0.06);
+}
+
+.intro-control h3 {
+    margin: 0 0 15px;
+
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.jugador-1 h3 {
+    color: #00eaff;
+}
+
+.jugador-2 h3 {
+    color: #ff4b9b;
+}
+
+/* TECLAS */
+
+.teclas {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.teclas span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    background: #080d20;
+
+    border: 1px solid #64748b;
+    border-radius: 8px;
+
+    color: white;
+}
+
+.jugador-1 .teclas span {
+    border-color: #00eaff;
+    box-shadow: 0 0 8px rgba(0, 234, 255, 0.15);
+}
+
+.jugador-2 .teclas span {
+    border-color: #ff4b9b;
+    box-shadow: 0 0 8px rgba(255, 75, 155, 0.15);
+}
+
+.intro-control p {
+    margin-bottom: 0;
+    margin-top: 12px;
+
+    font-size: 13px;
+    color: #aab9d7;
+}
+
+/* OBJETIVO */
+
+.intro-objetivo {
+    margin: 20px 0;
+    padding: 15px;
+
+    background: rgba(0, 234, 255, 0.05);
+
+    border-radius: 10px;
+    border: 1px dashed rgba(0, 234, 255, 0.4);
+}
+
+.intro-objetivo p {
+    margin: 0 0 8px;
+
+    color: #ffd84d;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.intro-objetivo span {
+    color: #d0defe;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* BOTON INICIAR */
+
+.btn-iniciar-partida {
+    margin-top: 15px;
+    padding: 16px 35px;
+
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    color: #06101c;
+    background: #00eaff;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 15px rgba(0, 234, 255, 0.35);
+
+    transition: 0.25s;
+}
+
+.btn-iniciar-partida:hover {
+    transform: scale(1.05);
+
+    background: #ffffff;
+
+    box-shadow: 0 0 25px #00eaff;
+}
+
+/* PIE */
+
+.intro-footer {
+    margin-top: 25px;
+    margin-bottom: 0;
+
+    color: #637493;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ADAPTACION A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+
+    .intro-panel {
+        padding: 22px 15px;
+    }
+
+    .intro-panel h1 {
+        font-size: 29px;
+        letter-spacing: 3px;
+    }
+
+    .intro-panel h2 {
+        font-size: 13px;
+        letter-spacing: 3px;
+    }
+
+    .intro-control {
+        min-width: 100%;
+    }
+
+    .btn-iniciar-partida {
+        width: 100%;
+        padding: 15px 10px;
+    }
+}
+/* =========================================
+   MEJORA VISUAL - INTRO ARCADE
+========================================= */
+
+.pantalla-intro {
+    overflow-y: auto;
+    isolation: isolate;
+
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(0, 234, 255, 0.12), transparent 55%),
+        radial-gradient(ellipse at 15% 15%, rgba(140, 50, 255, 0.13), transparent 40%),
+        radial-gradient(ellipse at 85% 85%, rgba(255, 40, 150, 0.10), transparent 40%),
+        #050816;
+}
+
+/* LÍNEAS TECNOLÓGICAS DE FONDO */
+
+.pantalla-intro::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(rgba(0, 234, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 234, 255, 0.035) 1px, transparent 1px);
+
+    background-size: 35px 35px;
+
+    mask-image: linear-gradient(to bottom, black, transparent 95%);
+}
+
+/* ANIMACIÓN DEL PANEL */
+
+.intro-panel {
+    position: relative;
+    overflow: hidden;
+
+    animation: entradaIntro 0.8s ease both;
+
+    background:
+        linear-gradient(145deg, rgba(15, 27, 55, 0.98), rgba(5, 9, 24, 0.98));
+
+    border-color: rgba(0, 234, 255, 0.7);
+}
+
+/* REFLEJO SUPERIOR */
+
+.intro-panel::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00eaff,
+        #ffffff,
+        transparent
+    );
+
+    animation: barridoLuz 4s linear infinite;
+}
+
+/* BRILLO SUAVE DEL LOGO */
+
+.intro-panel h1 {
+    animation: brilloLogo 3s ease-in-out infinite alternate;
+}
+
+/* ENTRADA */
+
+@keyframes entradaIntro {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* BARRIDO DE LUZ */
+
+@keyframes barridoLuz {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+/* BRILLO LOGO */
+
+@keyframes brilloLogo {
+    from {
+        text-shadow: 0 0 8px rgba(0, 234, 255, 0.3);
+    }
+
+    to {
+        text-shadow:
+            0 0 8px #00eaff,
+            0 0 20px rgba(0, 234, 255, 0.5);
+    }
+}
+
+/* REDUCIR ANIMACIONES SI EL USUARIO LO PREFIERE */
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-panel,
+    .intro-panel h1,
+    .intro-panel::before {
+        animation: none;
+    }
+}
+/* =========================================
+   CONTROLES ARCADE DE LOS JUGADORES
+========================================= */
+
+.intro-jugadores {
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.intro-control {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 155px;
+    padding: 24px 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(18, 31, 59, 0.98),
+        rgba(7, 13, 31, 0.98)
+    );
+
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.intro-control:hover {
+    transform: translateY(-5px);
+}
+
+.jugador-1:hover {
+    box-shadow: 0 0 22px rgba(0, 234, 255, 0.25);
+}
+
+.jugador-2:hover {
+    box-shadow: 0 0 22px rgba(255, 75, 155, 0.25);
+}
+
+/* FRANJA SUPERIOR */
+
+.intro-control::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+
+.jugador-1::before {
+    background: #00eaff;
+    box-shadow: 0 0 12px #00eaff;
+}
+
+.jugador-2::before {
+    background: #ff4b9b;
+    box-shadow: 0 0 12px #ff4b9b;
+}
+
+/* TITULOS */
+
+.intro-control h3 {
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+/* TECLAS ARCADE */
+
+.teclas {
+    gap: 13px;
+}
+
+.teclas span {
+    width: 52px;
+    height: 52px;
+
+    font-size: 25px;
+    font-weight: 900;
+
+    background: linear-gradient(
+        145deg,
+        #192844,
+        #080e20
+    );
+
+    border-radius: 10px;
+
+    transition: 0.2s;
+}
+
+.jugador-1 .teclas span {
+    color: #00eaff;
+    border: 1px solid #00eaff;
+    box-shadow: 0 4px 0 #087b91;
+}
+
+.jugador-2 .teclas span {
+    color: #ff4b9b;
+    border: 1px solid #ff4b9b;
+    box-shadow: 0 4px 0 #8b285b;
+}
+
+.teclas span:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.4);
+}
+
+/* TEXTO DE LOS CONTROLES */
+
+.intro-control p {
+    margin-top: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #d7e4ff;
+}
+/* =========================================
+   PANDA GAMER - INTRODUCCIÓN
+========================================= */
+
+.panda-gamer {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 25px;
+}
+
+.panda-marco {
+    position: relative;
+
+    width: 150px;
+    height: 135px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle, #263c68, #101a37 65%, #080e20);
+
+    border: 2px solid #8b5cf6;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 15px rgba(139, 92, 246, 0.4),
+        inset 0 0 20px rgba(0, 234, 255, 0.12);
+
+    animation: pandaFlotando 3s ease-in-out infinite;
+}
+
+.panda-icono {
+    font-size: 76px;
+    filter: drop-shadow(0 0 12px rgba(0, 234, 255, 0.5));
+}
+
+.panda-etiqueta {
+    position: absolute;
+    bottom: -12px;
+
+    padding: 5px 13px;
+
+    background: #101a34;
+    border: 1px solid #00eaff;
+    border-radius: 20px;
+
+    color: #00eaff;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+@keyframes pandaFlotando {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+/* =========================================
+   BOTÓN ARCADE - INICIAR PARTIDA
+========================================= */
+
+.btn-iniciar-partida {
+    position: relative;
+    overflow: hidden;
+
+    min-width: 260px;
+    padding: 18px 35px;
+
+    color: #06101c;
+
+    background: linear-gradient(
+        100deg,
+        #00eaff,
+        #65f7ff,
+        #00c8ff
+    );
+
+    border: 2px solid #a5faff;
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 12px rgba(0, 234, 255, 0.5),
+        0 0 30px rgba(0, 234, 255, 0.2);
+
+    animation: energiaBoton 2s infinite alternate;
+
+    transition: transform 0.25s, background 0.25s;
+}
+
+.btn-iniciar-partida:hover {
+    transform: scale(1.07);
+
+    background: linear-gradient(
+        100deg,
+        #ffffff,
+        #00eaff
+    );
+
+    box-shadow:
+        0 0 20px #00eaff,
+        0 0 45px rgba(0, 234, 255, 0.5);
+}
+
+.btn-iniciar-partida:active {
+    transform: scale(0.96);
+}
+
+@keyframes energiaBoton {
+    from {
+        box-shadow: 0 0 10px rgba(0, 234, 255, 0.3);
+    }
+
+    to {
+        box-shadow:
+            0 0 20px rgba(0, 234, 255, 0.7),
+            0 0 35px rgba(0, 234, 255, 0.3);
+    }
+}
+/* AJUSTE PARA PANTALLAS BAJAS */
+
+@media (max-height: 750px) {
+    .pantalla-intro {
+        align-items: flex-start;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .intro-panel {
+        padding: 20px;
+    }
+
+    .panda-gamer {
+        margin: 10px 0 18px;
+    }
+
+    .panda-marco {
+        width: 115px;
+        height: 100px;
+    }
+
+    .panda-icono {
+        font-size: 60px;
+    }
+
+    .intro-jugadores {
+        margin: 15px 0;
+    }
+}
+
+/* =====================================
+   ADAPTACIÓN PARA CELULARES
+   CONSERVAR COLORES ORIGINALES
+===================================== */
+
+.marcador-celular {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 8px auto 12px;
+    padding: 8px 5px;
+
+    background: #101a35cc;
+    border: 1px solid #00f5ff55;
+    border-radius: 10px;
+
+    color: #b8c9e8;
+    font-size: 12px;
+}
+
+.marcador-celular strong {
+    color: #00eaff;
+    font-size: 17px;
+}
+
+@media (max-width: 600px) {
+
+    body {
+        min-height: 100dvh;
+        padding: 5px;
+        align-items: flex-start;
+    }
+
+    .contenedor-juego {
+        width: 100%;
+        max-width: none;
+    }
+
+    .marcador-celular {
+        margin: 3px auto 8px;
+        padding: 7px 3px;
+        font-size: 10px;
+        gap: 3px;
+    }
+
+    .marcador-celular strong {
+        font-size: 15px;
+    }
+
+    .escenario-juego,
+    .zona-juego {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .zona-juego {
+        border-radius: 7px;
+    }
+
+    canvas {
+        width: 100%;
+        height: auto;
+        touch-action: none;
+    }
+
+    .personaje-lateral {
+        display: none;
+    }
+}
+
+/* =====================================
+   TABLERO RESPONSIVO PARA CELULARES
+   CONSERVAR PROPORCIONES Y COLORES
+===================================== */
+
+#juego {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    touch-action: none;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .contenedor-juego {
+        width: 100%;
+        max-width: 100%;
+        padding: 4px;
+        box-sizing: border-box;
+    }
+
+    .escenario-juego {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    #juego {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* MARCADOR COMPACTO DE DOS JUGADORES */
+
+.marcador-celular {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 4px;
+}
+
+.datos-jugador,
+.datos-nivel {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.jugador-1 {
+    color: #00eaff;
+}
+
+.jugador-2 {
+    color: #ff4b9b;
+}
+
+.datos-nivel {
+    color: #ffffff;
+}
+
+.marcador-celular strong {
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .marcador-celular {
+        gap: 4px;
+        padding: 6px 2px;
+    }
+
+    .datos-jugador,
+    .datos-nivel {
+        font-size: 10px;
+    }
+
+    .marcador-celular strong {
+        font-size: 12px;
+    }
+}
+/* =========================================
+   CYBER PANDA - MARCADOR ARCADE RESPONSIVO
+========================================= */
+
+.marcador-celular {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    align-items: center;
+    gap: 8px;
+
+    width: 95%;
+    max-width: 1100px;
+    margin: 10px auto;
+    padding: 10px;
+
+    box-sizing: border-box;
+    border: 1px solid #00eaff66;
+    border-radius: 12px;
+    background: rgba(10, 18, 42, 0.95);
+    box-shadow: 0 0 12px #00eaff15;
+}
+
+.datos-jugador,
+.datos-nivel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.datos-jugador.jugador-1 {
+    color: #00eaff;
+}
+
+.datos-jugador.jugador-2 {
+    color: #ff4b9b;
+}
+
+.datos-nivel {
+    color: #ffffff;
+}
+
+.marcador-celular strong {
+    font-size: 16px;
+}
+
+/* CELULAR VERTICAL */
+@media screen and (max-width: 600px) and (orientation: portrait) {
+
+    .marcador-celular {
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        padding: 7px 4px;
+        margin: 5px auto;
+    }
+
+    .datos-jugador,
+    .datos-nivel {
+        font-size: 11px;
+        gap: 4px;
+    }
+
+    .datos-nivel {
+        grid-column: 1 / -1;
+    }
+
+    .marcador-celular strong {
+        font-size: 14px;
+    }
+}
+
+/* CELULAR HORIZONTAL */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+
+    .marcador-celular {
+        width: 96%;
+        grid-template-columns: 1fr 1fr 1.2fr;
+        padding: 5px;
+        margin: 4px auto;
+    }
+
+    .datos-jugador,
+    .datos-nivel {
+        font-size: 11px;
+    }
+
+    .marcador-celular strong {
+        font-size: 14px;
+    }
+}
+/* =========================================
+   TABLERO RESPONSIVO - CYBER PANDA
+========================================= */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+.contenedor-juego {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.escenario-juego {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+#juego {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1000px;
+    aspect-ratio: 2 / 1;
+    box-sizing: border-box;
+    touch-action: none;
+}
+
+/* CELULAR VERTICAL */
+@media screen and (max-width: 600px) and (orientation: portrait) {
+
+    body {
+        padding: 4px;
+        box-sizing: border-box;
+    }
+
+    .contenedor-juego {
+        width: 100%;
+        padding: 0;
+    }
+
+    .escenario-juego {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    #juego {
+        width: 100%;
+        height: auto;
+    }
+
+    .personaje-lateral {
+        display: none !important;
+    }
+}
+
+/* CELULAR HORIZONTAL */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+
+    body {
+        padding: 3px;
+        box-sizing: border-box;
+    }
+
+    .contenedor-juego {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .escenario-juego {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #juego {
+        width: 100%;
+        height: auto;
+    }
+
+    .personaje-lateral {
+        display: none !important;
+    }
+}
+/* =========================================
+   TABLERO BRICK BREAKER RESPONSIVO
+========================================= */
+
+#juego {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    box-sizing: border-box;
+    touch-action: none;
+}
+
+/* EVITAR DESBORDAMIENTO DE LA PANTALLA */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* CONTENEDOR DEL JUEGO */
+.contenedor-juego {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* CELULAR VERTICAL */
+@media screen and (max-width: 600px) and (orientation: portrait) {
+
+    body {
+        padding: 4px;
+    }
+
+    .contenedor-juego {
+        width: 100%;
+        padding: 0;
+    }
+
+    #juego {
+        width: 100%;
+        height: auto;
+    }
+
+    .escenario-juego {
+        width: 100%;
+        margin: 0 auto;
+        padding: 0;
+    }
+}
+
+/* CELULAR HORIZONTAL */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+
+    body {
+        padding: 3px;
+    }
+
+    .contenedor-juego {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #juego {
+        width: 100%;
+        height: auto;
+        max-height: 75vh;
+    }
+
+    .escenario-juego {
+        width: 100%;
+        margin: 0 auto;
+    }
+}
+/* =========================================
+   PANEL ARCADE CYBER PANDA
+========================================= */
+
+.marcador-celular {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #0b1228,
+        #111c3b,
+        #0b1228
+    );
+
+    border: 1px solid #00eaff55;
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 0 12px #00eaff0a,
+        0 0 10px #00eaff15;
+}
+
+/* JUGADOR 1 */
+.datos-jugador.jugador-1 {
+    text-shadow: 0 0 8px #00eaff55;
+}
+
+/* JUGADOR 2 */
+.datos-jugador.jugador-2 {
+    text-shadow: 0 0 8px #ff4b9b55;
+}
+
+/* NIVEL */
+.datos-nivel {
+    padding: 5px 12px;
+    border-left: 1px solid #ffffff20;
+    text-shadow: 0 0 8px #ffffff30;
+}
+
+/* NÚMEROS */
+.marcador-celular strong {
+    font-weight: 900;
+}
+
+/* CELULAR */
+@media screen and (max-width: 600px) {
+
+    .marcador-celular {
+        border-radius: 8px;
+        box-shadow:
+            inset 0 0 8px #00eaff08,
+            0 0 5px #00eaff10;
+    }
+
+    .datos-nivel {
+        padding: 3px 6px;
+    }
+}
+
+/* =========================================
+   CONTROLES ARCADE RESPONSIVOS
+========================================= */
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 14px auto;
+    box-sizing: border-box;
+}
+
+.controles button {
+    min-height: 42px;
+    padding: 10px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.instrucciones {
+    text-align: center;
+    width: 100%;
+    padding: 5px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.volver {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 12px auto;
+    text-align: center;
+}
+
+/* CELULAR VERTICAL */
+@media (max-width: 600px) and (orientation: portrait) {
+    .controles {
+        gap: 8px;
+        margin: 9px auto;
+    }
+
+    .controles button {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 5px;
+        font-size: 12px;
+    }
+
+    .instrucciones {
+        font-size: 10px;
+        margin: 5px auto;
+    }
+
+    .volver {
+        font-size: 12px;
+    }
+}
+
+/* CELULAR HORIZONTAL */
+@media (max-width: 900px) and (orientation: landscape) {
+    .controles {
+        gap: 10px;
+        margin: 6px auto;
+    }
+
+    .controles button {
+        min-height: 34px;
+        padding: 7px 16px;
+        font-size: 12px;
+    }
+
+    .instrucciones {
+        font-size: 11px;
+        margin: 4px auto;
+    }
+
+    .volver {
+        margin: 6px auto;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   INTRO CYBER PANDA RESPONSIVA
+========================================= */
+
+.pantalla-intro {
+    box-sizing: border-box;
+    padding: 12px;
+}
+
+.intro-panel {
+    width: 100%;
+    max-width: 650px;
+    max-height: 95%;
+    box-sizing: border-box;
+    padding: 20px;
+    margin: auto;
+}
+
+.intro-panel h1 {
+    font-size: clamp(22px, 4vw, 36px);
+    text-align: center;
+}
+
+.intro-panel h2 {
+    font-size: clamp(15px, 2.5vw, 23px);
+    text-align: center;
+}
+
+.intro-descripcion {
+    font-size: clamp(12px, 1.8vw, 15px);
+    text-align: center;
+}
+
+.intro-jugadores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.intro-control {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 5px;
+}
+
+.teclas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.teclas span {
+    min-width: 25px;
+    text-align: center;
+}
+
+.btn-iniciar-partida {
+    display: block;
+    width: min(100%, 320px);
+    min-height: 44px;
+    margin: 15px auto;
+    font-size: 14px;
+}
+
+/* CELULAR VERTICAL */
+@media (max-width: 600px) and (orientation: portrait) {
+    .pantalla-intro {
+        padding: 6px;
+        overflow-y: auto;
+    }
+
+    .intro-panel {
+        padding: 12px 9px;
+    }
+
+    .panda-icono {
+        font-size: 48px;
+    }
+
+    .intro-jugadores {
+        gap: 6px;
+    }
+
+    .intro-control {
+        padding: 8px 3px;
+    }
+
+    .intro-control h3 {
+        font-size: 12px;
+    }
+
+    .intro-control p {
+        font-size: 10px;
+    }
+
+    .intro-objetivo {
+        font-size: 11px;
+    }
+
+    .intro-footer {
+        font-size: 9px;
+    }
+
+    .btn-iniciar-partida {
+        margin: 10px auto;
+        font-size: 12px;
+    }
+}
+
+/* CELULAR HORIZONTAL */
+@media (max-width: 900px) and (orientation: landscape) {
+    .pantalla-intro {
+        padding: 5px;
+        overflow-y: auto;
+    }
+
+    .intro-panel {
+        max-width: 700px;
+        padding: 10px 16px;
+    }
+
+    .panda-gamer {
+        margin: 4px auto;
+    }
+
+    .panda-icono {
+        font-size: 38px;
+    }
+
+    .intro-descripcion {
+        margin: 5px auto;
+    }
+
+    .intro-jugadores {
+        gap: 10px;
+    }
+
+    .intro-control {
+        padding: 5px;
+    }
+
+    .intro-objetivo {
+        margin: 5px auto;
+    }
+
+    .btn-iniciar-partida {
+        min-height: 36px;
+        margin: 7px auto;
+    }
+
+    .intro-footer {
+        margin: 4px auto;
+    }
+}
+
+/* =========================================
+   CORREGIR INTRODUCCIÓN CORTADA
+   CYBER PANDA
+========================================= */
+
+.pantalla-intro {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+    padding: 15px 10px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.intro-panel {
+    width: 100%;
+    max-width: 650px;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible;
+    box-sizing: border-box;
+    margin: 10px auto;
+    flex-shrink: 0;
+}
+
+/* EVITAR QUE EL CONTENIDO INFERIOR SE CORTE */
+.intro-objetivo {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+.btn-iniciar-partida {
+    position: relative;
+    margin: 15px auto;
+    flex-shrink: 0;
+}
+
+.intro-footer {
+    margin: 10px auto 15px;
+    padding-bottom: 5px;
+}
+
+/* CELULAR VERTICAL */
+@media (max-width: 600px) and (orientation: portrait) {
+    .pantalla-intro {
+        padding: 8px 5px;
+    }
+
+    .intro-panel {
+        padding: 12px 9px;
+        margin: 5px auto;
+    }
+}
+
+/* CELULAR HORIZONTAL */
+@media (max-width: 900px) and (orientation: landscape) {
+    .pantalla-intro {
+        padding: 5px;
+    }
+
+    .intro-panel {
+        max-width: 700px;
+        margin: 5px auto;
+    }
+}
+
+/* =========================================
+   ACABADO ARCADE DEL TABLERO
+   CYBER PANDA
+========================================= */
+
+.zona-juego {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #070b19;
+
+    border: 2px solid #00eaff;
+    border-radius: 13px;
+
+    box-shadow:
+        0 0 8px rgba(0, 234, 255, 0.35),
+        0 0 22px rgba(0, 234, 255, 0.16),
+        inset 0 0 18px rgba(0, 234, 255, 0.06);
+}
+
+/* TABLERO */
+#juego {
+    position: relative;
+    z-index: 0;
+
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+
+    background: #070b19;
+
+    touch-action: none;
+}
+
+/* MENSAJE GENERAL */
+.zona-juego .mensaje {
+    z-index: 5;
+}
+
+/* MENSAJES DE CADA JUGADOR */
+.zona-juego .mensaje-jugador {
+    z-index: 10;
+}
+
+/* RESULTADOS */
+.zona-juego .pantalla-resultados {
+    z-index: 100;
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+    .zona-juego {
+        border-width: 1px;
+        border-radius: 8px;
+
+        box-shadow:
+            0 0 8px rgba(0, 234, 255, 0.2),
+            inset 0 0 8px rgba(0, 234, 255, 0.04);
+    }
+}
+
+/* CELULAR HORIZONTAL */
+@media (max-width: 900px) and (orientation: landscape) {
+    .zona-juego {
+        border-radius: 7px;
+    }
+}
+
+/* =========================================
+   VIDAS ARCADE - CYBER PANDA
+========================================= */
+
+.vidas-lateral {
+    position: absolute;
+    top: 14px;
+    transform: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 11px;
+
+    background: rgba(5, 12, 30, 0.92);
+    border: 1px solid #00eaff;
+    border-radius: 9px;
+
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: bold;
+
+    z-index: 5;
+    backdrop-filter: blur(5px);
+}
+
+.vidas-izquierdo {
+    left: 12px;
+    border-color: #00eaff;
+    box-shadow: 0 0 10px #00eaff33;
+}
+
+.vidas-derecho {
+    right: 12px;
+    border-color: #ff4b9b;
+    box-shadow: 0 0 10px #ff4b9b33;
+}
+
+.vidas-lateral span {
+    letter-spacing: 2px;
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .vidas-lateral {
+        top: 7px;
+        padding: 4px 6px;
+        font-size: 12px;
+        gap: 3px;
+        border-radius: 6px;
+    }
+
+    .vidas-izquierdo {
+        left: 6px;
+    }
+
+    .vidas-derecho {
+        right: 6px;
+    }
+
+    .vidas-lateral span {
+        letter-spacing: 0;
+    }
+}
+
+/* =========================================
+   MENSAJES DE DERROTA Y REINTENTO
+   CYBER PANDA ARCADE
+========================================= */
+
+.mensaje-jugador {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(20, 35, 65, 0.97),
+            rgba(5, 8, 22, 0.98)
+        );
+
+    padding: 15px;
+    gap: 18px;
+    backdrop-filter: blur(5px);
+}
+
+.mensaje-jugador-1 {
+    border-right: 2px solid #00eaff;
+}
+
+.mensaje-jugador-2 {
+    border-left: 2px solid #ff4b9b;
+}
+
+.mensaje-jugador h2 {
+    padding: 10px;
+    border-radius: 9px;
+    background: rgba(0, 234, 255, 0.07);
+    border: 1px solid #00eaff66;
+
+    font-size: clamp(16px, 3vw, 27px);
+}
+
+.mensaje-jugador-2 h2 {
+    background: rgba(255, 75, 155, 0.07);
+    border-color: #ff4b9b66;
+}
+
+.mensaje-jugador p {
+    font-size: clamp(12px, 2vw, 18px);
+    line-height: 1.5;
+}
+
+.mensaje-jugador button {
+    max-width: 100%;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: clamp(10px, 1.5vw, 13px);
+    font-weight: 900;
+    transition: 0.2s;
+}
+
+.mensaje-jugador-1 button {
+    background: linear-gradient(120deg, #075b91, #087f9b);
+    border: 1px solid #00eaff;
+    box-shadow: 0 0 10px #00eaff33;
+}
+
+.mensaje-jugador-2 button {
+    background: linear-gradient(120deg, #8b2458, #b52d78);
+    border: 1px solid #ff4b9b;
+    box-shadow: 0 0 10px #ff4b9b33;
+}
+
+.mensaje-jugador button:hover {
+    transform: scale(1.04);
+    filter: brightness(1.2);
+}
+
+/* CELULAR VERTICAL */
+@media (max-width: 600px) and (orientation: portrait) {
+    .mensaje-jugador {
+        padding: 5px;
+        gap: 9px;
+    }
+
+    .mensaje-jugador h2 {
+        padding: 6px 3px;
+        font-size: 13px;
+    }
+
+    .mensaje-jugador p {
+        font-size: 11px;
+    }
+
+    .mensaje-jugador button {
+        padding: 8px 4px;
+        font-size: 9px;
+    }
+}
+
+/* CELULAR HORIZONTAL */
+@media (max-width: 900px) and (orientation: landscape) {
+    .mensaje-jugador {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .mensaje-jugador h2 {
+        font-size: 16px;
+    }
+
+    .mensaje-jugador p {
+        font-size: 12px;
+    }
+
+    .mensaje-jugador button {
+        padding: 8px;
+        font-size: 10px;
+    }
+}
+
+/* =====================================
+   RESULTADOS Y RANKING ARCADE
+===================================== */
+
+.pantalla-resultados {
+    padding: 12px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.panel-resultados {
+    width: 95%;
+    max-width: 650px;
+    max-height: 100%;
+    overflow-y: auto;
+    margin: auto;
+    padding: 22px;
+    box-sizing: border-box;
+    border: 2px solid #00eaff;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #101a35, #080d20);
+    box-shadow: 0 0 18px #00eaff44;
+    text-align: center;
+}
+
+.panel-resultados h1 {
+    color: #00eaff;
+    font-size: clamp(20px, 4vw, 32px);
+    text-shadow: 0 0 12px #00eaff88;
+    margin: 8px 0 18px;
+}
+
+.panel-resultados h2,
+.panel-resultados h3 {
+    color: #fff;
+    margin: 12px 0;
+}
+
+#ganador-final {
+    color: #ffe66d;
+    text-shadow: 0 0 12px #ffe66d88;
+}
+
+#historial-partida,
+#ranking-jugadores {
+    width: 100%;
+    margin: 15px auto;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #00eaff55;
+    border-radius: 10px;
+    background: #071226;
+    color: #fff;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.panel-resultados button {
+    max-width: 100%;
+    margin: 7px;
+    padding: 11px 16px;
+    border: 1px solid #00eaff;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #075b91, #087f9b);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.panel-resultados button:hover {
+    transform: scale(1.04);
+    filter: brightness(1.2);
+}
+
+/* JUGADOR 2: DETALLES ROSAS */
+#anuncio-ganador:has(#ganador-final) {
+    background: rgba(3, 7, 20, .97);
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 600px) {
+    .pantalla-resultados {
+        padding: 6px;
+    }
+
+    .panel-resultados {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .panel-resultados h1 {
+        font-size: 19px;
+    }
+
+    .panel-resultados button {
+        width: 100%;
+        margin: 5px 0;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    #historial-partida,
+    #ranking-jugadores {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   MARCADOR ARCADE - CONEXIÓN ONLINE
+===================================== */
+
+.marcador-arcade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin: 0 auto 14px;
+    padding: 10px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #080d20, #111a32);
+    border: 2px solid #283b5d;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #00eaff22;
+}
+
+.arcade-jugador {
+    padding: 10px;
+    background: #080f20;
+    border-radius: 9px;
+    border: 1px solid;
+}
+
+.arcade-j1 {
+    border-color: #00eaff;
+    box-shadow: inset 0 0 12px #00eaff18, 0 0 8px #00eaff33;
+}
+
+.arcade-j2 {
+    border-color: #ff4b9b;
+    box-shadow: inset 0 0 12px #ff4b9b18, 0 0 8px #ff4b9b33;
+}
+
+.arcade-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 13px;
+}
+
+.arcade-j1 .arcade-cabecera > strong {
+    color: #00eaff;
+}
+
+.arcade-j2 .arcade-cabecera > strong {
+    color: #ff4b9b;
+}
+
+.estado-online {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #55ff9b;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.estado-online i {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #39ff83;
+    box-shadow: 0 0 7px #39ff83;
+    animation: luz-online 1.2s infinite;
+}
+
+@keyframes luz-online {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 8px #39ff83;
+    }
+    50% {
+        opacity: .3;
+        box-shadow: 0 0 2px #39ff83;
+    }
+}
+
+.arcade-datos {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    text-align: center;
+}
+
+.arcade-datos div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.arcade-datos small {
+    color: #9baecb;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.arcade-datos strong {
+    color: white;
+    font-size: 22px;
+    text-shadow: 0 0 8px #ffffff55;
+}
+
+.arcade-nivel {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 9px;
+    background: #17152e;
+    border: 1px solid #a78bfa;
+    border-radius: 8px;
+    color: #c4b5fd;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.arcade-nivel strong {
+    color: white;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 600px) {
+    .marcador-arcade {
+        gap: 6px;
+        padding: 6px;
+        margin-bottom: 8px;
+    }
+
+    .arcade-jugador {
+        padding: 7px 5px;
+    }
+
+    .arcade-cabecera {
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    .estado-online {
+        font-size: 8px;
+    }
+
+    .arcade-datos small {
+        font-size: 8px;
+    }
+
+    .arcade-datos strong {
+        font-size: 17px;
+    }
+
+    .arcade-nivel {
+        font-size: 11px;
+        padding: 7px;
+    }
+}
+.estado-online.desconectado {
+    color: #ff4b5c;
+}
+
+.estado-online.desconectado i {
+    background: #ff263f;
+    box-shadow: 0 0 8px #ff263f;
+    animation: none;
+    opacity: 1;
+}
+/* =================================
+   SELECCIÓN DEL MODO DE JUEGO
+================================= */
+
+.seleccion-modo {
+    width: 100%;
+    margin: 15px auto 25px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    background: linear-gradient(145deg, #101d35, #080d1c);
+    border: 1px solid #00eaff;
+    border-radius: 16px;
+    box-shadow: 0 0 18px #00eaff33;
+}
+
+.seleccion-modo h2 {
+    color: #00eaff;
+    font-size: 22px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 10px #00eaff66;
+}
+
+.seleccion-modo > p {
+    color: #c5d7ed;
+    font-size: 14px;
+}
+
+.opciones-modo {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 22px auto;
+}
+
+.opcion-modo {
+    flex: 1;
+    max-width: 210px;
+    min-height: 145px;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    background: #10233e;
+    border: 2px solid #00eaff;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.opcion-modo span {
+    font-size: 35px;
+}
+
+.opcion-modo strong {
+    font-size: 15px;
+}
+
+.opcion-modo small {
+    color: #b9c8df;
+    font-size: 12px;
+}
+
+.opcion-modo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #00eaff66;
+    background: #153858;
+}
+
+.modo-duelo {
+    border-color: #ff4b9b;
+}
+
+.modo-duelo:hover {
+    box-shadow: 0 0 20px #ff4b9b66;
+    background: #401b3b;
+}
+
+@media (max-width: 500px) {
+    .opciones-modo {
+        gap: 10px;
+    }
+
+    .opcion-modo {
+        min-height: 125px;
+        padding: 10px 5px;
+    }
+
+    .opcion-modo strong {
+        font-size: 12px;
+    }
+}
+/* PANTALLA DE INTRODUCCIÓN: CUBRIR TODO EL JUEGO */
+#pantalla-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #08091c;
+    z-index: 99999;
+    overflow-y: auto;
+}
+
+/* PANEL PRINCIPAL DE INTRODUCCIÓN */
+#pantalla-intro .intro-panel {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    box-sizing: border-box;
+}
+/* AVISO DE NIVEL CENTRADO EN MODO INDIVIDUAL */
+.mensaje-centro-individual {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 1000;
+    width: min(85%, 420px);
+    text-align: center;
+}
+/* FONDO NUBLADO AL MOSTRAR EL AVISO DE NIVEL */
+.mensaje-centro-individual {
+    background: rgba(15, 12, 30, 0.78) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 2px solid rgba(0, 234, 255, 0.7);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.25);
+}

@@ -1,0 +1,1559 @@
+
+/* =====================================
+   CYBER PANDA - DISEÑO PRINCIPAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #102b40, #07111c 55%, #03070c);
+    color: #e7f4ff;
+    font-family: Arial, sans-serif;
+}
+
+/* BARRA SUPERIOR */
+
+.barra-superior {
+    height: 75px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #081522;
+    border-bottom: 1px solid #16384c;
+    box-shadow: 0 5px 25px #0008;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #00e5ff;
+    letter-spacing: 2px;
+}
+
+.estado-conexion {
+    color: #8da8b8;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.punto-verde {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #00ff9d;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff9d;
+    margin-right: 7px;
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+    width: min(1200px, 94%);
+    margin: 35px auto;
+}
+
+/* PANTALLA INICIAL */
+
+.pantalla-inicio {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 65px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #0d2334, #07131f);
+    border: 1px solid #17445b;
+    border-radius: 18px;
+    box-shadow: 0 0 45px #00bcd41a;
+}
+
+.icono-inicio {
+    font-size: 70px;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 18px #00d9ff);
+}
+
+.etiqueta {
+    color: #00d9ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.pantalla-inicio h1 {
+    font-size: clamp(27px, 5vw, 46px);
+    line-height: 1.2;
+    color: #f3f9ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #00bcd433;
+}
+
+.descripcion {
+    max-width: 620px;
+    margin: 0 auto 25px;
+    line-height: 1.8;
+    color: #9db7c8;
+}
+
+.datos-inicio {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.datos-inicio span {
+    background: #112c40;
+    padding: 12px 15px;
+    border-radius: 7px;
+    color: #b9ddeb;
+    font-size: 12px;
+    border: 1px solid #204b61;
+}
+
+/* BOTONES */
+
+button {
+    padding: 15px 30px;
+    border: 1px solid #00e5ff;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #007d9c, #00a88a);
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px #00d9ff66;
+    filter: brightness(1.2);
+}
+
+.nota {
+    color: #678397;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* TITULO DEL PANEL */
+
+.titulo-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.titulo-panel h2 {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.estado-alerta {
+    padding: 10px 15px;
+    border: 1px solid #00c78b;
+    color: #00ffae;
+    background: #063b302e;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* ESTADISTICAS */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tarjeta {
+    background: #0d2030;
+    border: 1px solid #1b4055;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta span {
+    color: #8daabb;
+    font-size: 11px;
+}
+
+.tarjeta strong {
+    color: #00e5ff;
+    font-size: 26px;
+}
+
+/* PANELES PRINCIPALES */
+
+.zona-principal {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel-amenazas,
+.panel-datos,
+.panel-decision {
+    background: #0b1b29;
+    border: 1px solid #1a3c50;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.panel-amenazas h3,
+.panel-datos h3,
+.panel-decision h3 {
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+/* ALERTAS */
+
+.alerta-ataque {
+    padding: 15px;
+    background: #35131c;
+    border: 1px solid #e43c56;
+    color: #ff8292;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.registro {
+    height: 155px;
+    overflow-y: auto;
+    background: #050d15;
+    padding: 13px;
+    border-radius: 7px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #65e8b0;
+}
+
+.registro p {
+    margin-bottom: 9px;
+    line-height: 1.5;
+}
+
+/* ARCHIVOS */
+
+.archivo {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #193447;
+    font-size: 12px;
+}
+
+.archivo strong {
+    color: #00e6a0;
+    font-size: 10px;
+    text-align: right;
+}
+
+/* DECISIONES */
+
+.panel-decision {
+    border-color: #17627b;
+    box-shadow: 0 0 20px #00cfff0d;
+}
+
+.panel-decision h3 {
+    font-size: 20px;
+    color: #e9faff;
+}
+
+.panel-decision > p:not(.etiqueta) {
+    color: #91adbf;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.opciones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.opciones button {
+    background: #102e43;
+    border: 1px solid #23708a;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.opciones button:hover {
+    background: #16445c;
+}
+
+/* RESULTADO */
+
+#pantalla-final {
+    max-width: 750px;
+    margin: 70px auto;
+    padding: 50px 25px;
+    text-align: center;
+    background: #0c2030;
+    border: 1px solid #00cfff;
+    border-radius: 15px;
+}
+
+#pantalla-final h2 {
+    margin-bottom: 20px;
+}
+
+#mensaje-final {
+    color: #9db7c8;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+#resultado-final {
+    color: #00e5ff;
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+/* ELEMENTOS OCULTOS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .estadisticas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .zona-principal {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .barra-superior {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .estado-conexion {
+        font-size: 9px;
+    }
+
+    .estadisticas {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .tarjeta {
+        padding: 13px;
+    }
+
+    .tarjeta strong {
+        font-size: 21px;
+    }
+
+    .opciones {
+        grid-template-columns: 1fr;
+    }
+}
+/* =================================
+   PANTALLA DE INSTRUCCIONES
+================================= */
+
+.pantalla-instrucciones {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+    background: rgba(5, 15, 25, 0.94);
+    border: 1px solid #00ff9c;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0, 255, 156, 0.15);
+}
+
+.instrucciones-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.instruccion {
+    padding: 20px;
+    background: #0b1c29;
+    border: 1px solid #087d68;
+    border-radius: 12px;
+}
+
+.instruccion span {
+    font-size: 35px;
+}
+
+.instruccion h3 {
+    color: #00ff9c;
+}
+
+.instruccion p {
+    color: #c4d5df;
+}
+
+.reglas-juego {
+    padding: 20px;
+    text-align: left;
+    background: #102331;
+    border-radius: 12px;
+}
+
+.reglas-juego h3 {
+    color: #00ff9c;
+}
+
+.aviso-simulacion {
+    margin: 20px 0;
+    padding: 12px;
+    color: #ffd166;
+    background: rgba(255, 209, 102, 0.08);
+    border: 1px solid #ffd166;
+    border-radius: 8px;
+}
+
+#btn-comenzar {
+    padding: 15px 25px;
+    color: #00140d;
+    background: #00ff9c;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#btn-comenzar:hover {
+    background: #7dffca;
+}
+
+@media (max-width: 600px) {
+    .instrucciones-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =================================
+   FONDO DE LLUVIA DIGITAL
+================================= */
+
+#lluvia-pixeles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.30;
+}
+
+body > *:not(#lluvia-pixeles) {
+    position: relative;
+    z-index: 1;
+}
+/* CONTROL DE PANTALLAS OCULTAS */
+[hidden] {
+    display: none !important;
+}
+
+
+/* TAMAÑO MODERADO DE LAS INSTRUCCIONES */
+
+.pantalla-instrucciones h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #00ff9c;
+}
+
+.pantalla-instrucciones .descripcion {
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 750px;
+}
+
+.instruccion span {
+    font-size: 35px;
+}
+
+.instruccion h3 {
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.instruccion p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.reglas-juego h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.reglas-juego p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.aviso-simulacion {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+#btn-comenzar {
+    font-size: 15px;
+    padding: 16px 28px;
+}
+
+/* =================================
+   ALERTA DE CIBERATAQUE
+================================= */
+
+body.ataque-activo {
+    animation: alertaRoja 0.8s infinite alternate;
+}
+
+@keyframes alertaRoja {
+    from {
+        box-shadow: inset 0 0 0 0 rgba(255, 0, 35, 0);
+    }
+    to {
+        box-shadow: inset 0 0 45px 12px rgba(255, 0, 35, 0.75);
+    }
+}
+
+body.ataque-activo .barra-superior {
+    background: #500817;
+    border-bottom: 2px solid #ff203e;
+}
+
+body.ataque-activo .alerta-ataque {
+    background: #790d20;
+    border: 2px solid #ff304d;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    animation: parpadeoAlerta 0.6s infinite alternate;
+}
+
+@keyframes parpadeoAlerta {
+    from { box-shadow: 0 0 5px #ff203e; }
+    to { box-shadow: 0 0 25px #ff203e; }
+}
+
+/* =================================
+   ANUNCIO DE EMERGENCIA
+================================= */
+
+.anuncio-emergencia {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(45, 0, 10, 0.94);
+    animation: aparecerEmergencia 0.3s ease;
+}
+
+.anuncio-emergencia[hidden] {
+    display: none !important;
+}
+
+.emergencia-contenido {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px 25px;
+    text-align: center;
+    background: #280710;
+    border: 2px solid #ff304d;
+    border-radius: 16px;
+    box-shadow: 0 0 45px #ff203e88;
+}
+
+.emergencia-icono {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.emergencia-contenido h2 {
+    color: #ff405b;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.emergencia-contenido p {
+    color: white;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.emergencia-etiqueta {
+    display: inline-block;
+    padding: 10px 15px;
+    color: #ff8797;
+    border: 1px solid #ff405b;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+@keyframes aparecerEmergencia {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* =================================
+   DISEÑO DE LOS NIVELES
+================================= */
+
+.zona-nivel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    margin: 20px 0;
+    background: linear-gradient(120deg, #062b35, #073d4a);
+    border: 2px solid #00eaff;
+    border-radius: 12px;
+    box-shadow: 0 0 18px #00eaff44;
+}
+
+#icono-nivel {
+    font-size: 45px;
+}
+
+#etiqueta-nivel {
+    color: #00eaff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#nombre-nivel {
+    color: white;
+    font-size: 22px;
+    margin-top: 5px;
+}
+/* NIVEL 1 - PHISHING */
+.zona-nivel.nivel-1 {
+    background: linear-gradient(120deg, #062b35, #073d4a);
+    border-color: #00eaff;
+}
+
+/* NIVEL 2 - MALWARE */
+.zona-nivel.nivel-2 {
+    background: linear-gradient(120deg, #351b08, #692b0b);
+    border-color: #ff8c00;
+}
+
+/* NIVEL 3 - CONTRASEÑAS */
+.zona-nivel.nivel-3 {
+    background: linear-gradient(120deg, #251044, #491b70);
+    border-color: #bd65ff;
+}
+
+/* NIVEL 4 - INTRUSIÓN A LA RED */
+.zona-nivel.nivel-4 {
+    background: linear-gradient(120deg, #071b48, #123c82);
+    border-color: #398aff;
+}
+
+/* NIVEL 5 - INGENIERÍA SOCIAL */
+.zona-nivel.nivel-5 {
+    background: linear-gradient(120deg, #380b19, #680e27);
+    border-color: #ff3155;
+}
+/* =================================
+   CORREO SOSPECHOSO - MISIÓN 1
+================================= */
+
+.correo-mision {
+    margin: 25px 0;
+    padding: 20px;
+    background: #101c2b;
+    border: 2px solid #00eaff;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #00eaff33;
+    color: white;
+}
+
+.correo-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #31516a;
+    color: #00eaff;
+    font-weight: bold;
+}
+
+.correo-alerta {
+    color: #ff405d;
+}
+
+.correo-datos {
+    padding: 15px 0;
+    border-bottom: 1px solid #31516a;
+    line-height: 1.8;
+}
+
+.correo-datos p {
+    margin: 5px 0;
+}
+
+.correo-mensaje {
+    margin-top: 15px;
+    padding: 18px;
+    background: #17283b;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+.correo-mensaje h3 {
+    color: #00eaff;
+}
+
+.correo-enlace {
+    display: inline-block;
+    margin: 10px 0;
+    padding: 8px;
+    background: #351522;
+    border: 1px solid #ff405d;
+    border-radius: 5px;
+    color: #ff7186;
+    overflow-wrap: anywhere;
+}
+/* INVESTIGACIÓN DIGITAL */
+
+.correo-investigacion {
+    margin: 15px 0;
+    padding: 16px;
+    background: linear-gradient(120deg, #073744, #102b45);
+    border: 1px solid #00eaff;
+    border-left: 5px solid #00eaff;
+    border-radius: 8px;
+    color: #00eaff;
+    font-weight: bold;
+    box-shadow: 0 0 12px #00eaff22;
+}
+
+.correo-investigacion p {
+    margin: 8px 0 0;
+    color: #d6e8f2;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.6;
+}
+/* PISTAS INTERACTIVAS DEL CORREO */
+
+.pistas-correo {
+    margin: 20px 0;
+    padding: 18px;
+    background: #0b1928;
+    border: 1px solid #31516a;
+    border-radius: 10px;
+}
+
+.pistas-correo > p {
+    color: #00eaff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.btn-pista {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 13px;
+    background: #102e45;
+    border: 1px solid #00eaff;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-pista:hover {
+    background: #07516a;
+    box-shadow: 0 0 12px #00eaff66;
+    transform: translateX(4px);
+}
+
+.resultado-pista {
+    margin-top: 15px;
+    padding: 14px;
+    background: #14283a;
+    border-left: 4px solid #00eaff;
+    border-radius: 6px;
+    color: #d6e8f2;
+    line-height: 1.6;
+}
+/* PISTA YA INVESTIGADA */
+
+.btn-pista.pista-investigada {
+    background: #064b38;
+    border-color: #00ff9d;
+    color: #00ff9d;
+    box-shadow: 0 0 12px #00ff9d44;
+}
+
+.btn-pista.pista-investigada::after {
+    content: " ✓ ANALIZADO";
+    font-size: 11px;
+}
+/* PROGRESO DE INVESTIGACIÓN */
+
+.progreso-pistas {
+    display: inline-block;
+    margin: 10px 0 15px;
+    padding: 10px 16px;
+    background: #073744;
+    border: 1px solid #00eaff;
+    border-radius: 8px;
+    color: #00eaff;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 0 10px #00eaff33;
+}
+/* PREGUNTAS DE INVESTIGACIÓN */
+
+.respuestas-pista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.respuesta-pista {
+    width: 100%;
+    padding: 13px;
+    text-align: left;
+    background: #17283b;
+    border: 1px solid #00a9c7;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.respuesta-pista:hover {
+    background: #07516a;
+    border-color: #00eaff;
+}
+
+/* ALERTA DE RESPUESTA INCORRECTA */
+
+.resultado-pista.error {
+    background: #40121c;
+    border: 2px solid #ff304d;
+    color: #ffb8c2;
+    animation: errorPista 0.3s ease;
+}
+
+@keyframes errorPista {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+/* RESUMEN DE CONSECUENCIAS */
+
+.resumen-consecuencias {
+    margin-top: 18px;
+    padding: 15px;
+    background: #101c2b;
+    border: 1px solid #00eaff;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.resumen-consecuencias p {
+    margin: 5px 0;
+    color: #e5f7ff;
+    font-weight: bold;
+}
+
+.resultado-pista.error {
+    background: #40121c;
+    border: 2px solid #ff304d;
+    color: #ffb8c2;
+}
+/* MENSAJES DE RESPUESTAS DE DEFENSA */
+
+.mensaje-respuesta {
+    margin: 18px 0;
+    padding: 18px;
+    border-radius: 12px;
+    line-height: 1.6;
+    animation: aparecerMensaje 0.35s ease;
+}
+
+.mensaje-respuesta h3 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.mensaje-respuesta p {
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.mensaje-respuesta.correcta {
+    background: #073c2e;
+    border: 2px solid #00ff9d;
+    color: #6dffbd;
+}
+
+.mensaje-respuesta.incorrecta {
+    background: #790d20;
+    border: 2px solid #ff304d;
+    color: #ffb8c2;
+}
+
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* =================================
+   COMPUTADORA CAVE PANDA 2025
+================================= */
+
+.pc2025 {
+    width: 100%;
+    background: #071321;
+    border: 2px solid #1c6684;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0, 200, 255, 0.15);
+    color: #e8f7ff;
+    font-family: Consolas, monospace;
+}
+
+.pc2025-top {
+    min-height: 42px;
+    padding: 10px 15px;
+    background: #0b1d30;
+    border-bottom: 1px solid #17617d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pc2025-top span:first-child {
+    color: #36d9ff;
+}
+
+.pc2025-top span:last-child {
+    color: #39ff9c;
+}
+
+.pc2025-escritorio {
+    position: relative;
+    min-height: 530px;
+    padding: 15px;
+    padding-bottom: 65px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 40%, #17436a, transparent 65%),
+        linear-gradient(135deg, #101b3b, #071321 65%, #132b46);
+}
+
+.pc-icono {
+    width: 78px;
+    min-height: 75px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.pc-icono:hover {
+    background: rgba(39, 211, 255, 0.15);
+    border-color: #27d3ff;
+    transform: translateY(-2px);
+}
+
+.pc-icono span {
+    font-size: 30px;
+}
+
+.pc-icono small {
+    color: #e5f5ff;
+    font-size: 11px;
+    text-align: center;
+}
+
+.pc2025-bienvenida {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    width: min(420px, 75%);
+    padding: 20px;
+    text-align: center;
+    background: rgba(5, 16, 31, 0.82);
+    border: 1px solid #247b9b;
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(39, 211, 255, 0.12);
+}
+
+.pc-logo {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.pc2025-bienvenida h2 {
+    color: #36d9ff;
+    font-size: 19px;
+}
+
+.pc2025-bienvenida p {
+    font-size: 12px;
+    color: #b7d6e8;
+}
+
+.pc-estado {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 15px 0;
+    padding: 10px;
+    background: #0c2438;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.pc-estado span:first-child {
+    color: #39ff9c;
+}
+
+.pc-estado span:last-child {
+    color: #ffd23f;
+}
+
+.pc-instruccion {
+    line-height: 1.6;
+}
+
+.pc2025-ventana {
+    position: absolute;
+    z-index: 100;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(430px, 94%);
+    max-height: 390px;
+    overflow: auto;
+    background: #0c1c2d;
+    border: 1px solid #27d3ff;
+    border-radius: 9px;
+    box-shadow: 0 12px 35px #000b;
+}
+
+.pc-ventana-cabecera {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px;
+    background: #12344c;
+    color: #36d9ff;
+    font-weight: bold;
+}
+
+.pc-ventana-cabecera button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.pc-ventana-contenido {
+    padding: 15px;
+}
+
+.pc2025-alertas {
+    position: absolute;
+    z-index: 150;
+    right: 12px;
+    top: 12px;
+    width: min(230px, 65%);
+}
+
+.pc2025-barra {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: rgba(5, 12, 25, 0.96);
+    border-top: 1px solid #247b9b;
+    color: #36d9ff;
+}
+
+.pc2025-barra button {
+    border: 1px solid #247b9b;
+    background: #10283d;
+    color: white;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.pc2025-reloj {
+    color: #39ff9c;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .pc2025-escritorio {
+        min-height: 580px;
+    }
+
+    .pc2025-bienvenida {
+        left: 58%;
+        width: 72%;
+    }
+
+    .pc2025-top {
+        font-size: 10px;
+    }
+}
+/* =================================
+   NIVEL 2: MODO COMPUTADORA 2025
+================================= */
+
+/* Ocultar paneles superiores */
+#panel-simulacion.modo-computadora > .titulo-panel,
+#panel-simulacion.modo-computadora > .estadisticas,
+#panel-simulacion.modo-computadora > .zona-principal {
+    display: none !important;
+}
+
+/* Mantener visible el nombre del nivel */
+#panel-simulacion.modo-computadora > #zona-nivel {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+/* Computadora a todo el ancho */
+#panel-simulacion.modo-computadora #laboratorio-archivos {
+    width: 100%;
+    margin: 0;
+}
+/* =================================
+   PISTAS DE CAVE PANDA OS
+================================= */
+
+.pc-pistas {
+    position: absolute;
+    z-index: 5;
+    right: 15px;
+    top: 15px;
+    width: 260px;
+    padding: 14px;
+    background: rgba(5, 16, 31, 0.94);
+    border: 1px solid #27d3ff;
+    border-radius: 10px;
+    color: #e8f7ff;
+    box-shadow: 0 0 15px rgba(39, 211, 255, 0.12);
+    font-family: Consolas, monospace;
+}
+
+.pc-pistas h3 {
+    color: #36d9ff;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.pc-pistas p,
+.pc-pistas li {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #c5dceb;
+}
+
+.pc-pista-actual {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px;
+    margin: 12px 0;
+    background: #102b40;
+    border-left: 3px solid #ffd23f;
+    border-radius: 5px;
+}
+
+.pc-pista-actual strong {
+    color: #ffd23f;
+}
+
+.pc-objetivo {
+    padding: 9px;
+    background: #0b2033;
+    border-radius: 6px;
+}
+
+.pc-objetivo strong {
+    color: #39ff9c;
+}
+
+.pc-objetivo ul {
+    padding-left: 17px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .pc-pistas {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: auto;
+        margin-bottom: 12px;
+    }
+}
+/* =================================
+   PROGRESO DE LA MISIÓN 2
+================================= */
+
+.pc-progreso-mision {
+    margin-top: 12px;
+    padding: 10px;
+    background: #0b2033;
+    border: 1px solid #17617d;
+    border-radius: 7px;
+}
+
+.pc-progreso-mision strong {
+    color: #36d9ff;
+    font-size: 11px;
+}
+
+.pc-progreso-mision p {
+    margin: 8px 0;
+    color: #39ff9c;
+    font-size: 11px;
+}
+
+.pc-progreso-fondo {
+    height: 9px;
+    background: #26394b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#pc-progreso-barra {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00bfff, #39ff9c);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+/* OCULTAR ALERTA ROJA EN EL NIVEL 2 */
+#panel-simulacion.modo-computadora #estado-ataque {
+    display: none !important;
+}
+/* =================================
+   PANDA GUÍA - CAVE PANDA 2025
+================================= */
+
+.pc-guia {
+    min-height: 480px;
+    padding: 35px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background:
+        radial-gradient(circle at 25% 40%, #17436a, transparent 45%),
+        linear-gradient(135deg, #071321, #101b3b);
+    border: 2px solid #27d3ff;
+    border-radius: 14px;
+    color: #e8f7ff;
+}
+
+.pc-guia-personaje {
+    width: 170px;
+    height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 110px;
+    background: #102b40;
+    border: 2px solid #36d9ff;
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(39, 211, 255, 0.2);
+}
+
+.pc-guia-dialogo {
+    width: min(480px, 100%);
+    padding: 24px;
+    background: rgba(5, 16, 31, 0.9);
+    border: 1px solid #247b9b;
+    border-radius: 12px;
+}
+
+.pc-guia-etiqueta {
+    color: #39ff9c;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.pc-guia-dialogo h2 {
+    color: #36d9ff;
+    font-size: 23px;
+}
+
+.pc-guia-dialogo p,
+.pc-guia-dialogo li {
+    color: #c5dceb;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pc-guia-dialogo h3 {
+    color: #ffd23f;
+    font-size: 14px;
+}
+
+.pc-guia-dialogo button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    background: linear-gradient(90deg, #087da8, #00bfff);
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pc-guia-dialogo button:hover {
+    filter: brightness(1.2);
+}
+
+/* =====================================
+   VENTANAS EMERGENTES DEL CIBERATAQUE
+===================================== */
+
+.pc-aviso-emergente {
+    position: absolute;
+    width: 235px;
+    max-width: 85%;
+    background: #101b2d;
+    border: 2px solid #ff4d6d;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+    z-index: 1000;
+    overflow: hidden;
+    animation: aparecerAviso 0.25s ease;
+}
+
+.pc-aviso-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background: #641b32;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.pc-aviso-cerrar {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.pc-aviso-cuerpo {
+    padding: 12px;
+    color: #e8f7ff;
+    font-size: 12px;
+    text-align: center;
+}
+
+.pc-aviso-boton {
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px;
+    border: none;
+    border-radius: 5px;
+    background: #e52e50;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pc-aviso-boton:hover {
+    background: #ff1744;
+}
+
+@keyframes aparecerAviso {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* =====================================
+   ANUNCIO DE NIVEL COMPLETADO
+===================================== */
+
+.anuncio-nivel {
+    width: 100%;
+    min-height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at top, #38266b, #101426 75%);
+    border: 2px solid #8b5cf6;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.35);
+    text-align: center;
+}
+
+.anuncio-nivel[hidden] {
+    display: none !important;
+}
+
+.anuncio-contenido {
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    background: rgba(12, 20, 43, 0.9);
+    border: 1px solid #5365a5;
+    border-radius: 16px;
+}
+
+.anuncio-icono {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: pandaCelebracion 1.5s infinite alternate;
+}
+
+.anuncio-contenido h2 {
+    color: #7eeaff;
+    font-size: 26px;
+    margin: 15px 0;
+    text-shadow: 0 0 12px rgba(0, 225, 255, 0.5);
+}
+
+.anuncio-contenido p {
+    color: #e1eaff;
+    line-height: 1.7;
+}
+
+.anuncio-contenido h3 {
+    color: #c69aff;
+    margin-top: 25px;
+}
+
+#btn-continuar-nivel-3 {
+    margin-top: 20px;
+    padding: 14px 25px;
+    border: 1px solid #00eaff;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #1769aa, #713bd1);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btn-continuar-nivel-3:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #00eaff;
+}
+
+@keyframes pandaCelebracion {
+    from {
+        transform: translateY(0) rotate(-5deg);
+    }
+    to {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+
+    <title>Crear cuenta | CYBER PANDA</title>
+
+    <link rel="stylesheet" href="./bienvenida.css">
+    <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer>
+</script>
+</head>
+
+<body>
+
+    <main class="pantalla-bienvenida">
+
+        <!-- PANDA INTERACTIVO -->
+<div class="panda-acceso" id="panda-acceso">
+
+    <div class="oreja oreja-izquierda"></div>
+    <div class="oreja oreja-derecha"></div>
+
+    <div class="cara-panda">
+        <div class="mancha ojo-izquierdo">
+            <div class="ojo"></div>
+        </div>
+
+        <div class="mancha ojo-derecho">
+            <div class="ojo"></div>
+        </div>
+
+        <div class="nariz-panda"></div>
+        <div class="boca-panda"></div>
+
+        <div class="mano mano-izquierda"></div>
+        <div class="mano mano-derecha"></div>
+    </div>
+
+</div>
+
+        <h1 class="titulo-cyber">
+            <span class="palabra-cyber">CYBER</span>
+            <span class="palabra-panda">PANDA</span>
+        </h1>
+
+        <h2>CREAR CUENTA</h2>
+
+        <p>Únete a CYBER PANDA y protege tu mundo digital.</p>
+
+        <form id="form-registro">
+
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Tu nombre"
+                required
+            >
+            <div
+    class="cf-turnstile"
+    data-sitekey="0x4AAAAAAGjr3BTSILv3yd8S"
+     data-callback="captchaCorrecto"
+    data-expired-callback="captchaExpirado">
+
+</div>
+
+            <input
+                type="email"
+                id="correo"
+                placeholder="Tu correo electrónico"
+                required
+            >
+
+            <input
+                type="password"
+                id="contrasena"
+                placeholder="Crea una contraseña"
+                minlength="8"
+                required
+            >
+
+            <button type="submit" class="boton-registro">
+                CREAR MI CUENTA
+            </button>
+
+        </form>
+
+        <p id="mensaje-registro"></p>
+
+        <p>
+            ¿Ya tienes cuenta?
+            <a href="./login.html">Iniciar sesión</a>
+        </p>
+
+        <a href="./bienvenida.html">VOLVER</a>
+
+    </main>
+
+    <script type="module" src="./registro.js"></script>
+
+<script>
+    function captchaCorrecto(token) {
+        console.log("CAPTCHA verificado correctamente");
+    }
+
+    function captchaExpirado() {
+        console.log("La verificación CAPTCHA ha caducado");
+    }
+</script>
+</body>
+</html>

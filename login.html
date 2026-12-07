@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+
+    <title>Iniciar sesión | CYBER PANDA</title>
+
+    <link rel="stylesheet" href="./bienvenida.css">
+    <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer>
+</script>
+</head>
+
+<body>
+
+    <main class="pantalla-bienvenida">
+
+        <!-- PANDA INTERACTIVO -->
+<div class="panda-acceso" id="panda-acceso">
+
+    <div class="oreja oreja-izquierda"></div>
+    <div class="oreja oreja-derecha"></div>
+
+    <div class="cara-panda">
+        <div class="mancha ojo-izquierdo">
+            <div class="ojo"></div>
+        </div>
+
+        <div class="mancha ojo-derecho">
+            <div class="ojo"></div>
+        </div>
+
+        <div class="nariz-panda"></div>
+        <div class="boca-panda"></div>
+
+        <div class="mano mano-izquierda"></div>
+        <div class="mano mano-derecha"></div>
+    </div>
+
+</div>
+
+        <h1 class="titulo-cyber">
+            <span class="palabra-cyber">CYBER</span>
+            <span class="palabra-panda">PANDA</span>
+        </h1>
+
+        <h2>INICIAR SESIÓN</h2>
+
+        <p>Accede a tu cuenta para continuar tu aventura.</p>
+
+        <form id="form-login">
+
+            <input
+                type="email"
+                id="correo"
+                placeholder="Tu correo electrónico"
+                required
+            >
+
+            <input
+                type="password"
+                id="contrasena"
+                placeholder="Tu contraseña"
+                required
+            >
+            <div
+    class="cf-turnstile"
+    data-sitekey="0x4AAAAAAGjr3BTSILv3yd8S"
+    data-callback="captchaCorrecto"
+    data-expired-callback="captchaExpirado">
+</div>
+
+            <button type="submit" class="boton-acceso">
+                ENTRAR
+            </button>
+
+        </form>
+        <p class="recuperar-contrasena">
+    <a href="#" id="olvido-contrasena">
+        ¿Olvidaste tu contraseña?
+    </a>
+</p>
+
+<p id="mensaje-recuperacion"></p>
+
+        <p id="mensaje-login"></p>
+
+        <p>
+            ¿No tienes cuenta?
+            <a href="./registro.html">Crear cuenta</a>
+        </p>
+
+        <a href="./bienvenida.html">VOLVER</a>
+
+        <script>
+    function captchaCorrecto(token) {
+        console.log("CAPTCHA verificado correctamente");
+    }
+
+    function captchaExpirado() {
+        console.log("La verificación CAPTCHA ha caducado");
+    }
+</script>
+
+    </main>
+<script type="module" src="./login.js"></script>
+</body>
+</html>
