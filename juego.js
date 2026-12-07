@@ -1769,3 +1769,11 @@ botonIniciarPartida.addEventListener("click", () => {
 
 
 actualizar();
+// BOTÓN CERRAR SESIÓN
+const botonCerrarSesion = document.getElementById("cerrar-sesion");
+
+if (botonCerrarSesion) {
+    botonCerrarSesion.addEventListener("click", () => {
+        window.location.href = "./bienvenida.html";
+    });
+}
